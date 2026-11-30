@@ -202,6 +202,7 @@ function renderGuide(){
         <li class="${investigacionCerrada() ? "done" : ""}">Los espacios ${LOCKED_LIST} están acordonados por una investigación: se abren al encontrar las ${HIDDEN_ROOMS.length} evidencias UV (${S.found.length}/${HIDDEN_ROOMS.length}).</li>
       </ol>
       ${S.lanternTaken ? `<p class="meta">Ya tienes la linterna: enciéndela con el botón violeta.</p>` : S.lanternRoom ? `<p class="meta">La linterna te espera en el Comedor (5). Tómala.</p>` : ""}
+      <button class="btn" type="button" id="cartaBtn">Releer la carta del MAMBO ›</button>
       ${AROUND.imgs.length ? `<button class="btn" type="button" id="aroundBtn">Ver los alrededores de la Quinta ›</button>` : ""}`;
   } else {
     mode = "uvnote";
@@ -216,6 +217,7 @@ function renderGuide(){
   guide.innerHTML = `<button class="x" type="button" id="closeGuide" aria-label="Ocultar guía">×</button>` + html;
   $("closeGuide").onclick = () => { guideOpen = false; guide.hidden = true; placeCard(); };
   const tf = $("toFinal"); if (tf) tf.onclick = showFinal;
+  const cb = $("cartaBtn"); if (cb) cb.onclick = () => showCarta();
   const ab = $("aroundBtn"); if (ab) ab.onclick = openAround;
   guide.hidden = !guideOpen;
   placeGuide();

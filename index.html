@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/carrusel.css?v=e12f2788">
 <link rel="stylesheet" href="css/responsive.css?v=63f239da">
 <link rel="stylesheet" href="css/experiencia.css?v=63b75ca4">
+<link rel="stylesheet" href="css/espada.css?v=ca98e754">
 </head>
 <body>
 
@@ -107,17 +108,29 @@
   </div>
 </section>
 
+<!-- Carta del MAMBO: sobre lacrado que se abre tras la introducción y también al releerla desde la guía. -->
+<div class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="cartaTitle" hidden>
+  <div class="carta-env" aria-hidden="true"><span class="carta-flap"></span><span class="carta-seal">MAMBO</span></div>
+  <div class="carta-paper">
+    <h2 id="cartaTitle">Una carta del MAMBO</h2>
+    <div class="carta-body" id="cartaBody"></div>
+    <p class="carta-sig" id="cartaSig"></p>
+    <button class="btn gold" type="button" id="cartaGo">Entrar a la Quinta</button>
+  </div>
+</div>
+
 <!-- El orden importa: datos y estado primero, app de último. -->
 <script src="js/contenido.js?v=681aa89c"></script>
 <script src="js/datos.js?v=5e3b9845"></script>
 <script src="js/estado.js?v=a850b22a"></script>
 <script src="js/plano.js?v=9f26467e"></script>
-<script src="js/panel.js?v=685832ea"></script>
+<script src="js/panel.js?v=dbf32c02"></script>
 <script src="js/linterna.js?v=5b3d2f0b"></script>
 <script src="js/final.js?v=db2d0ffe"></script>
 <script src="js/atajos.js?v=9e732734"></script>
 <script src="js/sonido.js?v=052a59fb"></script>
-<script src="js/experiencia.js?v=e9982c13"></script>
+<script src="js/experiencia.js?v=b2d6be35"></script>
+<script src="js/espada.js?v=a336f412"></script>
 <script src="js/app.js?v=e65e9026"></script>
 </body>
 </html>

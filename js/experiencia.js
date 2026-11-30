@@ -72,9 +72,11 @@ function startIntro(){
     intro.classList.add("out");
     setTimeout(() => {
       intro.hidden = true;
-      openRoom(START_ROOM); // el recorrido empieza siempre en el Jardín
-      flashLuz();
-      scheduleScare(14000 + Math.random() * 8000);
+      showCarta(() => {
+        openRoom(START_ROOM); // el recorrido empieza siempre en el Jardín
+        flashLuz();
+        scheduleScare(14000 + Math.random() * 8000);
+      });
     }, REDUCIR ? 0 : 900);
   };
   setTimeout(() => $("introGo").focus({preventScroll:true}), REDUCIR ? 0 : 1700);
@@ -122,7 +124,7 @@ const FRASES = ["NO TODO ESTÁ EN LAS VITRINAS", "ALGUIEN BORRÓ ESTO", "¿QUIÉ
 let scareTimer, fraseAt = Math.floor(Math.random() * FRASES.length);
 function scheduleScare(ms){ clearTimeout(scareTimer); scareTimer = setTimeout(scare, ms); }
 function scare(){
-  const ocupado = S.uv || document.hidden || !$("final").hidden || lightbox.open || !introDone;
+  const ocupado = S.uv || document.hidden || !$("final").hidden || lightbox.open || !introDone || !$("carta").hidden;
   if (ocupado) return scheduleScare(8000);
   const sc = $("scare");
   $("scareMsg").textContent = FRASES[fraseAt++ % FRASES.length];
