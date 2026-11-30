@@ -83,6 +83,9 @@ h1 em.luz,body.uv h1 em.luz{position:relative;display:inline-block;font-family:v
   font-family:var(--font-mono);font-weight:500;font-size:clamp(1.15rem,3vw,2rem);line-height:1.25;letter-spacing:.05em;text-transform:uppercase;
   color:#F2FFC4;text-shadow:0 0 8px #D7FF5A,0 0 28px #7A4FE0;opacity:0}
 .uvsweep.on .uvsweep-msg{animation:msgIn 2.6s ease forwards}
+.uvsweep.ciego{background:radial-gradient(circle at var(--ox,50%) var(--oy,10%),rgba(122,79,224,.35) 0,#000 9%,#000 100%)}
+.uvsweep.ciego.on,.uvsweep.ciego.on .uvsweep-msg{animation-duration:4s}
+.uvsweep.ciego .uvsweep-msg{color:#C9B8FF;text-shadow:0 0 14px #7A4FE0}
 @keyframes sweep{0%{opacity:1;clip-path:circle(0 at var(--ox) var(--oy))}35%{opacity:1;clip-path:circle(160vmax at var(--ox) var(--oy))}82%{opacity:1;clip-path:circle(160vmax at var(--ox) var(--oy))}100%{opacity:0;clip-path:circle(160vmax at var(--ox) var(--oy))}}
 @keyframes msgIn{0%,22%{opacity:0;letter-spacing:.3em}36%,84%{opacity:1;letter-spacing:.05em}100%{opacity:0}}
 
@@ -112,6 +115,8 @@ h1 em.luz,body.uv h1 em.luz{position:relative;display:inline-block;font-family:v
   font-family:var(--font-mono);box-shadow:0 0 40px rgba(122,79,224,.55)}
 .toast-box p{margin:0 0 24px;font-size:21px;line-height:1.45}
 .toast-box button{min-height:48px;padding:10px 28px;background:none;border:1px solid currentColor;color:inherit;font:inherit;font-size:17px;cursor:pointer}
+.toast-box button{margin:6px}
+.toast-box button + button{opacity:.8}
 .toast-box.ok{border-color:var(--fluo);color:#F2FFC4;box-shadow:0 0 40px rgba(215,255,90,.4)}
 .toast-box.uv{border-color:var(--uv);color:#E6DEFF;box-shadow:0 0 60px rgba(168,147,255,.6),inset 0 0 30px rgba(122,79,224,.35)}
 .toast-box.uv p{text-shadow:0 0 10px var(--uv),0 0 22px var(--uv);animation:uvPulso 2.4s ease-in-out infinite}

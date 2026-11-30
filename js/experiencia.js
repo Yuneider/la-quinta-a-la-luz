@@ -5,19 +5,22 @@ const REDUCIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const huellaSVG = (rot = 0) => `<svg viewBox="-24 -24 48 48"><g transform="rotate(${rot})">${[[5,7],[9,12],[13,17],[17,22]].map(([rx,ry],i) => `<ellipse rx="${rx}" ry="${ry}" stroke-dasharray="${i%2 ? "9 4" : "14 5"}"/>`).join("")}</g></svg>`;
 
 /* ============ Avisos breves ============ */
-function toast(msg, kind = "", boton = "Entendido"){
-  const t = $("toast"), go = $("toastGo");
-  $("toastMsg").textContent = msg; go.textContent = boton; $("toastBox").className = "toast-box" + (kind ? " " + kind : "");
+let finToast; // callback del aviso actual; fin(true) si eligió el botón alternativo
+function toast(msg, kind = "", boton = "Entendido", alt = "", fin = null){
+  finToast = fin;
+  const t = $("toast"), go = $("toastGo"), otro = $("toastAlt");
+  $("toastMsg").textContent = msg; go.textContent = boton; otro.textContent = alt; otro.hidden = !alt; $("toastBox").className = "toast-box" + (kind ? " " + kind : "");
   if (!t.hidden) return; // ya abierto: solo se sustituye el texto
   const previo = document.activeElement;
   t.hidden = false; go.focus({preventScroll:true});
   const cerrar = () => { t.hidden = true; document.removeEventListener("keydown", tecla, true); if (previo && previo.focus) previo.focus({preventScroll:true}); };
   const tecla = e => {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); }
-    else if (e.key === "Tab") { e.preventDefault(); go.focus(); } // único control: el foco no sale del aviso
+    else if (e.key === "Tab") { e.preventDefault(); (!otro.hidden && document.activeElement === go ? otro : go).focus(); } // el foco no sale del aviso
   };
   document.addEventListener("keydown", tecla, true);
-  go.onclick = cerrar;
+  go.onclick = () => { cerrar(); if (finToast) finToast(false); };
+  otro.onclick = () => { cerrar(); if (finToast) finToast(true); };
 }
 
 /* Intento de salida (escritorio): el puntero sale por arriba hacia las pestañas. Una vez por carga. */
@@ -26,7 +29,8 @@ document.documentElement.addEventListener("mouseout", e => {
   if (salidaAvisada || e.relatedTarget || e.clientY > 0 || !matchMedia("(pointer:fine)").matches) return;
   if (!introDone || !$("carta").hidden || !$("envio").hidden || !$("toast").hidden) return;
   salidaAvisada = true;
-  toast("¿Ya te vas? Tus ojos nunca verán la luz de la verdad.", "uv", "Seguir investigando");
+  toast("¿Ya te vas? Tus ojos nunca verán la luz de la verdad.", "uv", "Ver la luz", "Seguir ciego",
+    ciego => ciego ? uvSweep("La verdad seguirá aquí cuando quieras verla.", true) : uvSweep());
 });
 
 /* ============ Introducción ============ */
@@ -122,14 +126,14 @@ function pista(){
   return "Algo se encenderá en el Comedor (5).";
 }
 let sweepId;
-function uvSweep(){
+function uvSweep(msg = pista(), ciego = false){
   const r = luz.getBoundingClientRect(), sw = $("uvsweep");
   sw.style.setProperty("--ox", (r.left + r.width / 2) + "px");
   sw.style.setProperty("--oy", (r.top + r.height / 2) + "px");
-  $("uvsweepMsg").textContent = pista();
-  sw.classList.remove("on"); void sw.offsetWidth; sw.classList.add("on");
+  $("uvsweepMsg").textContent = msg;
+  sw.classList.toggle("ciego", ciego); sw.classList.remove("on"); void sw.offsetWidth; sw.classList.add("on");
   flashLuz(); buzzSound();
-  clearTimeout(sweepId); sweepId = setTimeout(() => sw.classList.remove("on"), 2600);
+  clearTimeout(sweepId); sweepId = setTimeout(() => sw.classList.remove("on"), ciego ? 4000 : 2600);
 }
 
 /* ============ Destellos en la pantalla normal ============ */
