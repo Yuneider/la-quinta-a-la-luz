@@ -24,3 +24,23 @@
 @media (prefers-reduced-motion:reduce){.carta *{transition:none!important}}
 
 .espada-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* Envío: carta doblada → sobre → lacre → vuelo. Fases por clase en #envio: fold, seal, fly (o fade con movimiento reducido). */
+.envio{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;background:#120a04;color:#2B190B}
+.envio[hidden]{display:none}
+.envio-sobre{position:relative;display:grid;place-items:center;width:min(420px,84vw);transition:transform .9s cubic-bezier(.5,0,.9,.4),opacity .9s}
+.envio-carta,.envio .carta-env{grid-area:1/1}
+.envio-carta{width:min(360px,76vw);box-sizing:border-box;padding:28px;background:linear-gradient(#F4E8C8,#E9D8AA);border:1px solid var(--line-lo);
+  border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:var(--font-body);font-size:1.1rem;font-style:italic;line-height:1.6;
+  z-index:1;transition:transform 1s ease-in-out,opacity .5s .7s}
+.envio-carta p{margin:0}
+.envio .carta-env{opacity:0;transition:opacity .5s}
+.envio .carta-flap{transform:rotateX(180deg);transition:transform .7s}
+.envio .carta-seal{opacity:0;scale:1.8;translate:-50% -260%;transition:opacity .2s,scale .3s .4s ease-in,translate .4s .4s ease-in}
+.envio.fold .envio-carta{transform:translateY(30px) scale(.55,.32);opacity:0}
+.envio.fold .carta-env{opacity:1}
+.envio.seal .carta-flap{transform:none}
+.envio.seal .carta-seal{opacity:1;scale:1;translate:-50% -50%}
+.envio.fly .envio-sobre{transform:translate(70vw,-80vh) rotate(18deg) scale(.4);opacity:0}
+.envio.fade{opacity:0;animation:envio-fade .6s forwards}
+@keyframes envio-fade{to{opacity:1}}

@@ -32,4 +32,21 @@ function openEspada(){
     ${ESPADA.imgs.length ? gallery(ESPADA.imgs, "La espada de Bolívar") : ""}
     <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Enviar la espada a ${sig}</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
   $("keepLooking").onclick = closeCard;
+  if ($("sendSword")) $("sendSword").onclick = enviarEspada;
+}
+
+/* La carta se dobla, entra al sobre, cae el lacre y el sobre sale volando; luego se abre el otro museo.
+   Las fases son clases de #envio (ver espada.css). */
+let enviando = false;
+function enviarEspada(){
+  const url = enlaceValido();
+  if (enviando || !url) return;
+  enviando = true;
+  const e = $("envio"), fase = (c, ms) => setTimeout(() => e.classList.add(c), ms);
+  $("envioPara").textContent = ESPADA["siguiente-museo"] || "";
+  e.hidden = false; void e.offsetWidth;
+  if (REDUCIR) { e.classList.add("fade"); setTimeout(() => location.assign(url), 600); return; }
+  buzzSound(); fase("fold", 100); fase("seal", 1200); fase("fly", 2200);
+  setTimeout(unlockSound, 1350);
+  setTimeout(() => location.assign(url), 3100);
 }

@@ -1,4 +1,4 @@
-"""Pruebas de la carta del MAMBO. Uso: python pruebas/espada.py"""
+"""Pruebas de la carta del MAMBO y del envio de la espada. Uso: python pruebas/espada.py"""
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 
@@ -6,7 +6,7 @@ URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
 
 def boot(page):
     page.goto(URL)
-    page.wait_for_function("document.getElementById('intro').classList.contains('ready')", timeout=10000)
+    page.wait_for_function("document.getElementById('intro').classList.contains('ready') || REDUCIR", timeout=10000)
     page.wait_for_timeout(300)
     page.click("#introGo")
 
@@ -90,11 +90,59 @@ def atajos(page):
     assert page.evaluate("S.espada") is False
     assert not lit(page) and page.evaluate("getComputedStyle(document.querySelector('.mark.espada')).opacity") == "0"
 
+
+DESTINO = "https://example.org/museo"
+
+def con_enlace(page, enlace, peticiones=None):
+    """Abre la ficha de la espada con ESPADA.enlace fijado; example.org se responde en local."""
+    def ruta(route):
+        if peticiones is not None: peticiones.append(route.request.url)
+        route.fulfill(status=200, content_type="text/html", body="<title>museo</title>")
+    page.route("https://example.org/**", ruta)
+    a_uv(page, 5)
+    page.evaluate("e => { ESPADA.enlace = e; openEspada(); }", enlace)
+    page.wait_for_selector("#card:not([hidden]) #keepLooking", timeout=3000)
+
+def sin_enlace_sin_boton(page):
+    for e in ("", "javascript:alert(1)"):
+        con_enlace(page, e)
+        assert page.query_selector("#sendSword") is None, f"no debe haber boton con enlace {e!r}"
+        assert page.query_selector("#keepLooking") is not None
+
+def envia_y_navega(page):
+    con_enlace(page, DESTINO)
+    page.click("#sendSword")
+    page.wait_for_selector("#envio:not([hidden])", timeout=2000)
+    assert page.evaluate("ESPADA['siguiente-museo']") in page.inner_text("#envio")
+    page.wait_for_url(DESTINO, timeout=6000)
+
+def doble_clic_una_vez(page):
+    peticiones = []
+    con_enlace(page, DESTINO, peticiones)
+    page.evaluate("() => { const b = document.getElementById('sendSword'); b.click(); b.click(); }")
+    page.wait_for_url(DESTINO, timeout=6000)
+    assert len(peticiones) == 1, f"{len(peticiones)} peticiones a example.org"
+
+def movimiento_reducido(page):
+    page.emulate_media(reduced_motion="reduce")
+    con_enlace(page, DESTINO)
+    page.click("#sendSword")
+    page.wait_for_url(DESTINO, timeout=2000)
+
+def fases(page):
+    """Capturas de las fases de la animacion (no es una prueba)."""
+    con_enlace(page, DESTINO)
+    page.click("#sendSword")
+    for letra, ms in (("a", 700), ("b", 1000), ("c", 700)):
+        page.wait_for_timeout(ms)
+        page.screenshot(path=str(pathlib.Path(__file__).resolve().parent.parent / f".superpowers/sdd/2026-11-30-espada-mambo/task-4-{letra}.png"))
+
 if __name__ == "__main__":
     fallos = 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for t in (carta_al_inicio, releer_carta, espada_oculta_antes_de_5, espada_aparece_con_5, espada_no_cuenta, clic_abre_la_del_centro, atajos):
+        for t in (carta_al_inicio, releer_carta, espada_oculta_antes_de_5, espada_aparece_con_5, espada_no_cuenta, clic_abre_la_del_centro, atajos,
+                  sin_enlace_sin_boton, envia_y_navega, doble_clic_una_vez, movimiento_reducido):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)

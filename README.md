@@ -16,6 +16,7 @@ Abre `index.html` en el navegador. No necesita instalación ni servidor.
   - `final.css` — pantalla final.
   - `carrusel.css` — carrusel de imágenes y fila de números para celular.
   - `responsive.css` — ajustes para celular.
+  - `espada.css` — la carta del MAMBO y la animación del envío de la espada.
   - `experiencia.css` — introducción, destellos, candados y cartela en una sola vista (se carga de último).
 - `js/` — el comportamiento, un archivo por parte:
   - `contenido.js` — **los textos y las imágenes**, generado desde `contenido/` con `node scripts/sincronizar.js`. No se edita a mano.
@@ -26,11 +27,13 @@ Abre `index.html` en el navegador. No necesita instalación ni servidor.
   - `linterna.js` — la luz UV.
   - `final.js` — pantalla final y respuesta del visitante.
   - `atajos.js` — atajos del prototipo y reinicio.
+  - `espada.js` — la carta del MAMBO y la espada de Bolívar (con su envío al siguiente museo).
   - `sonido.js` — música de fondo (normal y UV) y efectos.
   - `experiencia.js` — introducción UV, «LUZ» interactivo del título, destellos y avisos.
   - `app.js` — arranque (se carga de último).
 - `assets/` — archivos que la vista ya usa (el plano oficial del museo).
 - `contenido/` — **la fuente de los textos e imágenes**: una carpeta por espacio y, en `contenido/uv/`, una por evidencia de la capa oculta; cada una con `imagenes/`, `sonido/` y `texto/`. Ver [contenido/README.md](contenido/README.md).
+- `pruebas/` — pruebas del navegador (`espada.py`).
 - `scripts/sincronizar.js` — pasa lo que hay en `contenido/` a `js/contenido.js` y crea las copias web de las imágenes.
 - `optimizadas/` — copias `.webp` de las imágenes y copias livianas de la música de fondo que carga la vista. Se generan solas; no se editan a mano.
 
@@ -63,3 +66,13 @@ La música de fondo es `contenido/general/sonido/Instrumental1.mp3` en la versi�
 - En la vista normal, cada 26 a 50 segundos un destello UV muestra una huella y una frase (`FRASES` en `js/experiencia.js`). Son dos destellos por evento, por debajo del umbral de 3 por segundo; con «reducir movimiento» se cambian por un aviso sin parpadeo.
 - Al tocar «LUZ» en el título, un haz UV recorre la página y muestra una pista según el avance.
 - El tamaño del haz UV es `R_LIGHT` en `js/datos.js`: más pequeño, más difícil encontrar las huellas.
+- Tras la introducción sale la carta del MAMBO (`showCarta`); se puede releer desde la guía.
+- La espada de Bolívar aparece en la capa UV al encontrar `ESPADA_AT` evidencias (`js/datos.js`) y no cuenta entre las 10.
+- Su ficha ofrece «Enviar la espada a {siguiente museo}» solo si el enlace de `contenido/general/espada/texto/enlace.txt` empieza por `https://`; al pulsarlo se anima una carta que se sella y se abre ese enlace en la misma pestaña.
+
+## Pruebas
+
+```
+pip install playwright && python -m playwright install chromium
+python pruebas/espada.py
+```
