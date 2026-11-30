@@ -35,11 +35,31 @@ def escape_no_cierra_ficha(page):
     page.wait_for_selector("#toast", state="hidden", timeout=2000)
     assert page.is_visible("#card"), "Escape cerro tambien la ficha"
 
+SALIR = "document.documentElement.dispatchEvent(new MouseEvent('mouseout',{clientY:-1,relatedTarget:null,bubbles:true}))"
+
+def salida_arriba_avisa_una_vez(page):
+    boot(page); page.click("#cartaGo")
+    page.mouse.move(700, 300); page.evaluate(SALIR)
+    page.wait_for_selector("#toast:not([hidden])", timeout=2000)
+    assert "luz de la verdad" in page.inner_text("#toast")
+    assert "uv" in page.get_attribute("#toastBox", "class").split()
+    assert page.inner_text("#toastGo") == "Seguir investigando"
+    page.click("#toastGo"); page.evaluate(SALIR)
+    page.wait_for_timeout(500)
+    assert not page.is_visible("#toast"), "el aviso de salida se repitio"
+    page.evaluate("toast('x')")
+    assert page.inner_text("#toastGo") == "Entendido"
+    assert "uv" not in page.get_attribute("#toastBox", "class").split()
+
+def salida_con_carta_abierta_no_avisa(page):
+    boot(page); page.wait_for_selector("#carta.open", timeout=5000); page.evaluate(SALIR); page.wait_for_timeout(500)
+    assert not page.is_visible("#toast"), "avisó con la carta abierta"
+
 if __name__ == "__main__":
     fallos = 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for t in (visible_con_foco, no_se_cierra_solo, boton_cierra, escape_no_cierra_ficha):
+        for t in (visible_con_foco, no_se_cierra_solo, boton_cierra, escape_no_cierra_ficha, salida_arriba_avisa_una_vez, salida_con_carta_abierta_no_avisa):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)

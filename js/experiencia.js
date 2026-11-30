@@ -5,9 +5,9 @@ const REDUCIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const huellaSVG = (rot = 0) => `<svg viewBox="-24 -24 48 48"><g transform="rotate(${rot})">${[[5,7],[9,12],[13,17],[17,22]].map(([rx,ry],i) => `<ellipse rx="${rx}" ry="${ry}" stroke-dasharray="${i%2 ? "9 4" : "14 5"}"/>`).join("")}</g></svg>`;
 
 /* ============ Avisos breves ============ */
-function toast(msg, kind = ""){
+function toast(msg, kind = "", boton = "Entendido"){
   const t = $("toast"), go = $("toastGo");
-  $("toastMsg").textContent = msg; $("toastBox").className = "toast-box" + (kind ? " " + kind : "");
+  $("toastMsg").textContent = msg; go.textContent = boton; $("toastBox").className = "toast-box" + (kind ? " " + kind : "");
   if (!t.hidden) return; // ya abierto: solo se sustituye el texto
   const previo = document.activeElement;
   t.hidden = false; go.focus({preventScroll:true});
@@ -19,6 +19,15 @@ function toast(msg, kind = ""){
   document.addEventListener("keydown", tecla, true);
   go.onclick = cerrar;
 }
+
+/* Intento de salida (escritorio): el puntero sale por arriba hacia las pestañas. Una vez por carga. */
+let salidaAvisada = false;
+document.documentElement.addEventListener("mouseout", e => {
+  if (salidaAvisada || e.relatedTarget || e.clientY > 0 || !matchMedia("(pointer:fine)").matches) return;
+  if (!introDone || !$("carta").hidden || !$("envio").hidden || !$("toast").hidden) return;
+  salidaAvisada = true;
+  toast("¿Ya te vas? Tus ojos nunca verán la luz de la verdad.", "uv", "Seguir investigando");
+});
 
 /* ============ Introducción ============ */
 let introDone = false;
