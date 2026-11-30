@@ -609,6 +609,14 @@ const CONTENIDO = {
       }
     ]
   },
+  "espada": {
+    "carta": "[PROVISIONAL] Desde el MAMBO les escribimos con una encomienda: la espada del Libertador. Nuestro museo la guardó con cuidado y ahora le toca seguir su viaje por la cadena de museos que la custodian. [PROVISIONAL] Quisimos que pasara por La Quinta de San Pedro Alejandrino, la casa donde Bolívar pasó sus últimos días. Por eso se la enviamos a ustedes: este es el lugar donde su historia se detuvo. [PROVISIONAL] Al llegar, la espada quedó escondida en la casa. A simple vista no se ve; solo la luz ultravioleta la delata. Búsquenla, y cuando la tengan, envíenla al siguiente museo.",
+    "remitente": "[PROVISIONAL] Equipo del MAMBO",
+    "titulo": "[PROVISIONAL] La espada del Libertador",
+    "descripcion": "[PROVISIONAL] La espada de Bolívar, enviada por el MAMBO, estuvo siempre en la entrada de la casa, invisible a la luz común.",
+    "siguiente-museo": "[PROVISIONAL] Nombre del siguiente museo",
+    "imgs": []
+  },
   "musica": {
     "normal": {
       "src": "contenido/general/sonido/Instrumental1.mp3",

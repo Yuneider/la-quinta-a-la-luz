@@ -73,3 +73,6 @@ const START_ROOM = 1;                   // el recorrido siempre empieza en el Ja
 const LOCKED_ROOMS = [8, 9, 10, 11, 12]; // «en investigación»: se abren al encontrar todas las evidencias UV
 const R_LIGHT = 34; // radio del haz UV: más pequeño = más difícil
 const ENTRY = [484, 677];
+// La espada está en la entrada: «siempre estuvo ahí».
+const ESPADA = Object.assign({c:[484,660]}, CONTENIDO.espada || {imgs:[]});
+const ESPADA_AT = 5;

@@ -192,6 +192,7 @@ const datos = {
   espacios: await recoger(CONTENIDO, ["titulo", "ficha", "descripcion"]),
   uv: await recoger(path.join(CONTENIDO, "uv"), ["titulo", "fecha", "cita", "descripcion", "fuente"]),
   alrededores: await una(path.join(CONTENIDO, "alrededores"), ["titulo", "descripcion"]),
+  espada: await una(path.join(CONTENIDO, "general", "espada"), ["carta", "remitente", "titulo", "descripcion", "siguiente-museo", "enlace"]),
   musica: Object.fromEntries(Object.entries(MUSICA).map(([modo, f]) => [modo, pistaDe(musica(f))]).filter(([, p]) => p))
 };
 
@@ -223,6 +224,7 @@ try {
   };
   ROOMS.forEach(r => revisar(datos.espacios[r.id], `Espacio ${r.id} (${r.name})`, r.piece ? ["titulo", "ficha", "descripcion"] : ["descripcion"]));
   Object.values(HIDDEN).forEach(h => revisar(datos.uv[h.n], `Evidencia UV ${h.n}`, ["titulo", "fecha", "descripcion", "fuente"]));
+  revisar(datos.espada, "Espada", ["carta", "titulo", "enlace"]);
 } catch (e) {
   avisos.push("No se pudo revisar js/datos.js: " + e.message);
 }
