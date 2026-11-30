@@ -50,3 +50,9 @@ function enviarEspada(){
   setTimeout(unlockSound, 1350);
   setTimeout(() => location.assign(url), 3100);
 }
+
+/* Al volver con «atrás» la página puede restaurarse de la caché con el envío a medias: se deshace. */
+addEventListener("pageshow", e => {
+  if (!e.persisted) return;
+  enviando = false; $("envio").hidden = true; $("envio").className = "envio";
+});

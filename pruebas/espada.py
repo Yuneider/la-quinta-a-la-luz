@@ -129,6 +129,17 @@ def movimiento_reducido(page):
     page.click("#sendSword")
     page.wait_for_url(DESTINO, timeout=2000)
 
+def volver_atras(page):
+    """Chromium headless no restaura file:// desde bfcache: se simula pageshow con persisted=true en el estado atascado."""
+    con_enlace(page, DESTINO)
+    page.click("#sendSword")
+    page.wait_for_selector("#envio.fly", timeout=4000)
+    page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
+    assert page.is_hidden("#envio") and page.get_attribute("#envio", "class") == "envio"
+    page.evaluate("openEspada()")
+    page.click("#sendSword")
+    page.wait_for_selector("#envio:not([hidden])", timeout=2000)
+
 def fases(page):
     """Capturas de las fases de la animacion (no es una prueba)."""
     con_enlace(page, DESTINO)
@@ -142,7 +153,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch()
         for t in (carta_al_inicio, releer_carta, espada_oculta_antes_de_5, espada_aparece_con_5, espada_no_cuenta, clic_abre_la_del_centro, atajos,
-                  sin_enlace_sin_boton, envia_y_navega, doble_clic_una_vez, movimiento_reducido):
+                  sin_enlace_sin_boton, envia_y_navega, doble_clic_una_vez, movimiento_reducido, volver_atras):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)
