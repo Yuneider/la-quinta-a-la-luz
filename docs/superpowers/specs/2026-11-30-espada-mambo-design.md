@@ -63,8 +63,9 @@ el botón de enviar no aparece.
 
 ## Decisiones del constructor (propuestas, se pueden corregir)
 
-- Punto de la espada: en la Alcoba del Libertador (7), separado de la huella 2 lo suficiente para que
-  el clic abra la que corresponde.
+- Punto de la espada: en el camino de la entrada (punto `[484,660]` del plano), por donde empieza la
+  luz UV: siempre estuvo ahí. La Alcoba del Libertador (7) es muy pequeña y la espada quedaba encima
+  de la huella 2.
 - Respeta «reducir movimiento»: sin vuelo del sobre, transición suave y luego el enlace.
 - Constantes nuevas en `js/datos.js`: `ESPADA_AT = 5` y la posición de la espada.
 - Actualizar el README (reglas del recorrido, contenido y las dos direcciones publicadas).
