@@ -24,6 +24,16 @@ con una animación de carta que viaja.
    - «Seguir investigando»: cierra la ficha; el recorrido sigue hasta las 10 evidencias y el expediente,
      como hoy.
 
+4. **Dos versiones publicadas (solo cuando se apruebe la integración y se una a `main`).** La versión
+   sin integrar sigue siempre disponible:
+   - `https://yuneider.github.io/la-quinta-a-la-luz/` → versión sin integrar (rama nueva
+     `version-sin-integrar`, creada desde la etiqueta `v2.0`; admite arreglos sin la espada).
+   - `https://yuneider.github.io/la-quinta-a-la-luz/museos/` → versión con la carta y la espada (`main`).
+   - Un flujo nuevo de GitHub Actions arma el sitio con las dos ramas y lo publica; Pages pasa de
+     «desplegar desde la rama» a «GitHub Actions». Se ejecuta al subir a cualquiera de las dos ramas y
+     también al terminar «Sincronizar contenido» (los commits del bot no disparan otros flujos).
+   - Hasta la aprobación, Pages sigue igual que hoy y la integración vive solo en `integracion-museos`.
+
 ## Contenido
 
 Nueva carpeta `contenido/general/espada/`, sincronizada a `js/contenido.js` por
@@ -57,4 +67,6 @@ el botón de enviar no aparece.
   el clic abra la que corresponde.
 - Respeta «reducir movimiento»: sin vuelo del sobre, transición suave y luego el enlace.
 - Constantes nuevas en `js/datos.js`: `ESPADA_AT = 5` y la posición de la espada.
-- Actualizar el README (reglas del recorrido y contenido).
+- Actualizar el README (reglas del recorrido, contenido y las dos direcciones publicadas).
+- La raíz del sitio queda con la versión sin integrar para que no cambie el enlace del reporte ni el
+  que ya se compartió; la integrada va en `/museos/`.
