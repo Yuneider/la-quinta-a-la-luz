@@ -1,13 +1,11 @@
-# Publica en GitHub Pages dos versiones del sitio en una sola dirección:
-#   https://yuneider.github.io/la-quinta-a-la-luz/        -> rama version-sin-integrar (versión congelada, sin la espada)
-#   https://yuneider.github.io/la-quinta-a-la-luz/museos/ -> rama main (con la carta del MAMBO y la espada)
-# Se republica cuando cambia cualquiera de las dos ramas, cuando "Sincronizar contenido"
-# termina bien, o a mano desde la pestaña Actions.
+# Publica la rama main en GitHub Pages: https://yuneider.github.io/la-quinta-a-la-luz/
+# Se republica cuando cambia main, cuando "Sincronizar contenido" termina bien,
+# o a mano desde la pestaña Actions. (version-sin-integrar ya no se publica.)
 name: Publicar sitio
 
 on:
   push:
-    branches: [main, version-sin-integrar]
+    branches: [main]
   workflow_run:
     workflows: ["Sincronizar contenido"]
     types: [completed]
@@ -30,18 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: version-sin-integrar
-          path: _site
-      - uses: actions/checkout@v4
-        with:
           ref: main
-          path: _site/museos
+          path: _site
       - name: Quitar lo que la página no carga
         # contenido/ se queda: la página carga la música de contenido/general/sonido.
         run: |
-          for d in _site _site/museos; do
-            rm -rf "$d/.git" "$d/.github" "$d/node_modules" "$d/docs" "$d/pruebas" "$d/scripts" "$d/.superpowers"
-          done
+          rm -rf _site/.git _site/.github _site/node_modules _site/docs _site/pruebas _site/scripts _site/.superpowers
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
