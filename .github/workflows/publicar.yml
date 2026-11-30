@@ -1,0 +1,59 @@
+# Publica en GitHub Pages dos versiones del sitio en una sola dirección:
+#   https://yuneider.github.io/la-quinta-a-la-luz/        -> rama version-sin-integrar (versión congelada, sin la espada)
+#   https://yuneider.github.io/la-quinta-a-la-luz/museos/ -> rama main (con la carta del MAMBO y la espada)
+# Se republica cuando cambia cualquiera de las dos ramas, cuando "Sincronizar contenido"
+# termina bien, o a mano desde la pestaña Actions.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main, version-sin-integrar]
+  workflow_run:
+    workflows: ["Sincronizar contenido"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    # Si lo dispara "Sincronizar contenido", solo publica cuando esa ejecución terminó bien.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: version-sin-integrar
+          path: _site
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _site/museos
+      - name: Quitar lo que la página no carga
+        # contenido/ se queda: la página carga la música de contenido/general/sonido.
+        run: |
+          for d in _site _site/museos; do
+            rm -rf "$d/.git" "$d/.github" "$d/node_modules" "$d/docs" "$d/pruebas" "$d/scripts" "$d/.superpowers"
+          done
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

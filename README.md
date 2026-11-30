@@ -6,6 +6,13 @@ Recorrido interactivo por la Casa Museo Quinta de Bolívar: un plano con 14 espa
 
 Abre `index.html` en el navegador. No necesita instalación ni servidor.
 
+Dos versiones públicas en GitHub Pages (las publica `.github/workflows/publicar.yml`):
+
+- <https://yuneider.github.io/la-quinta-a-la-luz/> — rama `version-sin-integrar`, la versión congelada sin la espada.
+- <https://yuneider.github.io/la-quinta-a-la-luz/museos/> — rama `main`, con la carta del MAMBO y la espada.
+
+Un cambio en cualquiera de las dos ramas republica todo el sitio. `sincronizar.yml` solo corre en `main`: en `version-sin-integrar`, ejecuta `node scripts/sincronizar.js` en tu equipo antes de hacer commit.
+
 ## Estructura
 
 - `index.html` — solo la estructura de la página; carga los archivos de `css/` y `js/`.
