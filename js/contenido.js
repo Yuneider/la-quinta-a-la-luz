@@ -620,9 +620,9 @@ const CONTENIDO = {
       {
         "src": "optimizadas/general/espada/imagenes/01_espada.webp",
         "med": "optimizadas/general/espada/imagenes/01_espada-m.webp",
-        "w": 1600,
-        "h": 1100,
-        "pie": "Ilustración provisional de la espada del Libertador en su vitrina de tránsito, tal como llegó del MAMBO."
+        "w": 1080,
+        "h": 199,
+        "pie": "Espada del Libertador, enviada por el MAMBO a la Quinta de Bolívar: llegó envuelta en lienzo y lacrada con su sello, lista para seguir su camino al siguiente museo."
       }
     ]
   },

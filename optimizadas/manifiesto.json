@@ -356,12 +356,12 @@
     "h": 1600,
     "hash": "5071415d598243148a9f81a77d810943878e0c65"
   },
-  "contenido/general/espada/imagenes/01_espada.png": {
+  "contenido/general/espada/imagenes/01_espada.jpeg": {
     "src": "optimizadas/general/espada/imagenes/01_espada.webp",
     "med": "optimizadas/general/espada/imagenes/01_espada-m.webp",
-    "w": 1600,
-    "h": 1100,
-    "hash": "fd7256c2b36502c5d8d006b2a38a159dd22add77"
+    "w": 1080,
+    "h": 199,
+    "hash": "5cc94ce83b256428b244681c1ddcb4f37e773861"
   },
   "contenido/general/sonido/Instrumental1.mp3": {
     "src": "contenido/general/sonido/Instrumental1.mp3",
