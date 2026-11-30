@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/final.css?v=8a23d19d">
 <link rel="stylesheet" href="css/carrusel.css?v=e12f2788">
 <link rel="stylesheet" href="css/responsive.css?v=63f239da">
-<link rel="stylesheet" href="css/experiencia.css?v=63b75ca4">
+<link rel="stylesheet" href="css/experiencia.css?v=b421e5a1">
 <link rel="stylesheet" href="css/espada.css?v=c8ecb996">
 </head>
 <body>
@@ -67,7 +67,11 @@
   </footer>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" hidden>
+  <div class="toast-box" id="toastBox" role="alertdialog" aria-modal="true" aria-labelledby="toastMsg">
+    <p id="toastMsg"></p><button type="button" id="toastGo">Entendido</button>
+  </div>
+</div>
 <div class="uvsweep" id="uvsweep" aria-hidden="true"><p class="uvsweep-msg" id="uvsweepMsg"></p></div>
 <div class="scare" id="scare" aria-hidden="true"><div class="scare-print" id="scarePrint"></div><p class="scare-msg" id="scareMsg"></p></div>
 
@@ -136,7 +140,7 @@
 <script src="js/final.js?v=db2d0ffe"></script>
 <script src="js/atajos.js?v=9e732734"></script>
 <script src="js/sonido.js?v=052a59fb"></script>
-<script src="js/experiencia.js?v=b2d6be35"></script>
+<script src="js/experiencia.js?v=b3dca00e"></script>
 <script src="js/espada.js?v=9947f05b"></script>
 <script src="js/app.js?v=e65e9026"></script>
 </body>

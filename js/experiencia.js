@@ -1,15 +1,23 @@
 /* Experiencia: introducción con luz UV, el «LUZ» interactivo del título, los destellos que
-   sobresaltan en la pantalla normal y los avisos breves (toast). */
+   sobresaltan en la pantalla normal y los avisos modales (toast). */
 
 const REDUCIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const huellaSVG = (rot = 0) => `<svg viewBox="-24 -24 48 48"><g transform="rotate(${rot})">${[[5,7],[9,12],[13,17],[17,22]].map(([rx,ry],i) => `<ellipse rx="${rx}" ry="${ry}" stroke-dasharray="${i%2 ? "9 4" : "14 5"}"/>`).join("")}</g></svg>`;
 
 /* ============ Avisos breves ============ */
-let toastId;
 function toast(msg, kind = ""){
-  const t = $("toast");
-  t.textContent = msg; t.className = "toast show" + (kind ? " " + kind : "");
-  clearTimeout(toastId); toastId = setTimeout(() => t.classList.remove("show"), 3600);
+  const t = $("toast"), go = $("toastGo");
+  $("toastMsg").textContent = msg; $("toastBox").className = "toast-box" + (kind ? " " + kind : "");
+  if (!t.hidden) return; // ya abierto: solo se sustituye el texto
+  const previo = document.activeElement;
+  t.hidden = false; go.focus({preventScroll:true});
+  const cerrar = () => { t.hidden = true; document.removeEventListener("keydown", tecla, true); if (previo && previo.focus) previo.focus({preventScroll:true}); };
+  const tecla = e => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); }
+    else if (e.key === "Tab") { e.preventDefault(); go.focus(); } // único control: el foco no sale del aviso
+  };
+  document.addEventListener("keydown", tecla, true);
+  go.onclick = cerrar;
 }
 
 /* ============ Introducción ============ */
