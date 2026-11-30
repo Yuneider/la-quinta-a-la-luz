@@ -610,12 +610,21 @@ const CONTENIDO = {
     ]
   },
   "espada": {
-    "carta": "[PROVISIONAL] Desde el MAMBO les escribimos con una encomienda: la espada del Libertador. Nuestro museo la guardó con cuidado y ahora le toca seguir su viaje por la cadena de museos que la custodian.\n\nQuisimos que pasara por la Quinta de Bolívar, la casa donde el Libertador vivió en Bogotá. Por eso se la enviamos a ustedes: nadie mejor que su casa para guardarla un tiempo.\n\nAl llegar, la espada quedó escondida en la casa. A simple vista no se ve; solo la luz ultravioleta la delata. Búsquenla, y cuando la tengan, envíenla al siguiente museo.",
-    "remitente": "[PROVISIONAL] Equipo del MAMBO",
-    "titulo": "[PROVISIONAL] La espada del Libertador",
-    "descripcion": "[PROVISIONAL] La espada de Bolívar, enviada por el MAMBO, estuvo siempre en la entrada de la casa, invisible a la luz común.",
-    "siguiente-museo": "[PROVISIONAL] Nombre del siguiente museo",
-    "imgs": []
+    "carta": "[PROVISIONAL] Bogotá, noviembre de 2026.\n\nEstimados custodios de la Quinta de Bolívar: desde el Museo de Arte Moderno de Bogotá les escribimos con una encomienda que no admite demora. La espada del Libertador, que durante estas semanas estuvo bajo nuestro cuidado, debe seguir su camino por la cadena de museos que se han comprometido a custodiarla y a contar su historia.\n\nQuisimos que su siguiente parada fuera la casa donde Bolívar vivió en Bogotá. Ningún lugar conoce mejor sus pasos, sus visitas y también sus silencios. La espada viajó envuelta en lienzo y lacrada con nuestro sello, y fue entregada en la puerta de la Quinta al caer la tarde.\n\nDebemos advertirles algo: al llegar, la espada quedó escondida en la casa. A simple vista no se ve; solo la luz ultravioleta la delata, como delata todo lo que el museo no muestra. Recorran la casa, examinen las huellas y, cuando la encuentren, no la guarden: envíenla al siguiente museo con una carta como esta, para que la historia siga pasando de mano en mano.",
+    "remitente": "Director(a) del Museo de Arte Moderno de Bogotá · MAMBO (firma provisional)",
+    "titulo": "La espada del Libertador",
+    "descripcion": "La espada que el MAMBO envió a la Quinta estuvo siempre en el camino de la entrada, a la vista de todos e invisible a la luz común. Es una espada de gala con empuñadura dorada, de las que se entregaban a Bolívar como homenaje tras sus campañas. Ahora te toca a ti decidir: enviarla al siguiente museo de la cadena o seguir investigando la casa. (Texto provisional.)",
+    "siguiente-museo": "Siguiente museo (simulación provisional)",
+    "enlace": "https://www.google.com/",
+    "imgs": [
+      {
+        "src": "optimizadas/general/espada/imagenes/01_espada.webp",
+        "med": "optimizadas/general/espada/imagenes/01_espada-m.webp",
+        "w": 1600,
+        "h": 1100,
+        "pie": "Ilustración provisional de la espada del Libertador en su vitrina de tránsito, tal como llegó del MAMBO."
+      }
+    ]
   },
   "musica": {
     "normal": {

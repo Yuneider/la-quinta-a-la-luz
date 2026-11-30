@@ -356,6 +356,13 @@
     "h": 1600,
     "hash": "5071415d598243148a9f81a77d810943878e0c65"
   },
+  "contenido/general/espada/imagenes/01_espada.png": {
+    "src": "optimizadas/general/espada/imagenes/01_espada.webp",
+    "med": "optimizadas/general/espada/imagenes/01_espada-m.webp",
+    "w": 1600,
+    "h": 1100,
+    "hash": "fd7256c2b36502c5d8d006b2a38a159dd22add77"
+  },
   "contenido/general/sonido/Instrumental1.mp3": {
     "src": "contenido/general/sonido/Instrumental1.mp3",
     "hash": "36797b7c9da7f71338355d0e026c753695e1afa8",
