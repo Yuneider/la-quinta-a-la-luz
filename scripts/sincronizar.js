@@ -50,13 +50,16 @@ const listar = dir => fs.existsSync(dir) ? fs.readdirSync(dir).sort(orden) : [];
 const rel = p => path.relative(RAIZ, p).split(path.sep).join("/");
 const leer = p => fs.readFileSync(p, "utf8").replace(/^﻿/, "").replace(/\s+/g, " ").trim();
 
+/* Como leer, pero conserva los párrafos (separados por una línea en blanco) unidos con «\n\n»: la carta. */
+const leerParrafos = p => fs.readFileSync(p, "utf8").replace(/^﻿/, "").split(/\r?\n\s*\r?\n/).map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n\n");
+
 /* Busca texto/<nombre>.txt o .md; con `prefijo` acepta cualquier archivo que empiece así (descripcion4.txt). */
 function texto(carpeta, nombre, prefijo){
   const dir = path.join(carpeta, "texto");
   const patron = new RegExp("^" + nombre + (prefijo ? ".*" : "") + "\\.(txt|md)$", "i");
   const hallados = listar(dir).filter(f => patron.test(f));
   if (hallados.length > 1) avisos.push(`${rel(dir)}: hay ${hallados.length} archivos «${nombre}»; se usa ${hallados[0]}`);
-  return hallados.length ? leer(path.join(dir, hallados[0])) : "";
+  return hallados.length ? (nombre === "carta" ? leerParrafos : leer)(path.join(dir, hallados[0])) : "";
 }
 
 /* «SALON_DE_LA_ESTUFA_1.jpg» -> «Salón de la estufa» (texto alternativo si no hay pie de foto). */
