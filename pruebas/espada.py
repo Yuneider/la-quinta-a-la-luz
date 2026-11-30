@@ -49,11 +49,13 @@ def espada_oculta_antes_de_5(page):
     a_uv(page, 4)
     assert not lit(page), "la espada no debe brillar con 4"
     assert "Algo más brilla" not in page.inner_text("#guide")
+    assert page.get_attribute(".mark.espada", "tabindex") == "-1" and page.get_attribute(".mark.espada", "aria-hidden") == "true"
 
 def espada_aparece_con_5(page):
     a_uv(page, 5)
     assert "Algo más brilla en la casa" in page.inner_text("#guide")
     assert lit(page), "la espada debe brillar con 5"
+    assert page.get_attribute(".mark.espada", "tabindex") == "0" and page.get_attribute(".mark.espada", "aria-hidden") is None
     page.click(".mark.espada .hit", force=True)
     page.wait_for_selector("#card:not([hidden]) #keepLooking", timeout=3000)
     assert page.evaluate("ESPADA.titulo") in page.inner_text("#card")

@@ -139,7 +139,7 @@ function drawMarks(){
   });
   // Marca extra: la espada de Bolívar. Solo existe con ESPADA_AT evidencias y no cuenta entre las 10.
   const [ex,ey] = ESPADA.c;
-  const eg = el("g", {class:"mark espada", "data-h":"espada", transform:`translate(${ex},${ey}) scale(.42)`, role:"button", "aria-label":"Una marca con forma de espada"}, mg);
+  const eg = el("g", {class:"mark espada", "data-h":"espada", transform:`translate(${ex},${ey}) scale(.6)`, role:"button", "aria-label":"Una marca con forma de espada"}, mg);
   el("circle", {r:30, class:"halo", filter:"url(#glow)"}, eg);
   el("circle", {r:31, class:"chalk"}, eg);
   el("circle", {r:48, class:"hit"}, eg);
@@ -161,7 +161,8 @@ function syncRoomClasses(){
   });
 }
 function syncMarks(){
-  plan.querySelectorAll(".mark").forEach(g => { g.classList.toggle("found", g.dataset.h === "espada" ? S.espada : S.found.includes(g.dataset.h)); g.setAttribute("tabindex", S.uv ? 0 : -1); });
+  plan.querySelectorAll(".mark").forEach(g => { g.classList.toggle("found", g.dataset.h === "espada" ? S.espada : S.found.includes(g.dataset.h)); const ok = g.dataset.h !== "espada" || espadaVisible(); g.setAttribute("tabindex", S.uv && ok ? 0 : -1);
+    if (ok) g.removeAttribute("aria-hidden"); else g.setAttribute("aria-hidden", "true"); });
   requestFrame();
 }
 function setActive(id){ document.querySelectorAll(".room,.chip").forEach(g => g.classList.toggle("active", +g.dataset.id === id)); }
