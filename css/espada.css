@@ -22,3 +22,5 @@
 .carta-sig{font-style:italic;text-align:right;color:#4A2E19}
 .carta-paper .btn{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.carta *{transition:none!important}}
+
+.espada-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}

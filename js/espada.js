@@ -19,3 +19,17 @@ function showCarta(onClose){
   document.addEventListener("keydown", tecla, true);
   go.onclick = cerrar;
 }
+
+/* La espada de Bolívar: marca extra de la capa UV. No cuenta entre las 10 evidencias. */
+const espadaVisible = () => S.found.length >= ESPADA_AT;
+const enlaceValido = () => /^https:\/\//.test(ESPADA.enlace || "") ? ESPADA.enlace : "";
+function openEspada(){
+  S.espada = true; revealSound(); syncMarks();
+  const sig = esc(ESPADA["siguiente-museo"] || "");
+  openCard(`<div class="head"><span class="big">✦</span><div class="head-txt"><span class="kicker">Algo que siempre estuvo ahí</span><span class="room-name">Quinta de Bolívar</span></div></div>
+    <h2>${esc(ESPADA.titulo || "")}</h2>
+    <p>${esc(ESPADA.descripcion || "")}</p>
+    ${ESPADA.imgs.length ? gallery(ESPADA.imgs, "La espada de Bolívar") : ""}
+    <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Enviar la espada a ${sig}</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
+  $("keepLooking").onclick = closeCard;
+}

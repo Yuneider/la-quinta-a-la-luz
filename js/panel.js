@@ -211,6 +211,7 @@ function renderGuide(){
       <h2>Lo que no se cuenta</h2>
       <p>La casa quedó a oscuras. ${touch ? "Arrastra el dedo: la luz va un poco por encima de él. Cuando una huella brille, levanta el dedo." : "Mueve la luz despacio: las huellas solo brillan cuando el centro del haz pasa justo encima."}</p>
       <p>${left ? `Faltan ${left} evidencias. Al encontrarlas todas se abren los espacios ${LOCKED_LIST}.` : `Encontraste todas las evidencias: la investigación terminó y los espacios ${LOCKED_LIST} ya están abiertos.`}</p>
+      ${espadaVisible() && !S.espada ? `<p class="meta">Algo más brilla en la casa… algo que siempre estuvo ahí.</p>` : ""}
       ${left ? "" : `<button class="btn gold" type="button" id="toFinal">Cerrar el expediente</button>`}`;
   }
   guide.className = "card guide" + (mode ? " " + mode : "");
@@ -245,6 +246,7 @@ function openHidden(key){
   if (!S.found.includes(key)) { S.found.push(key); revealSound(); acaba = investigacionCerrada(); }
   syncMarks(); updateHUD(); renderGuide();
   const done = S.found.length === HIDDEN_ROOMS.length;
+  if (S.found.length === ESPADA_AT && !acaba) toast("Algo más brilla en la casa… algo que siempre estuvo ahí.");
   if (acaba) { syncRoomClasses(); unlockSound(); toast(`Investigación concluida: se abrieron los espacios ${LOCKED_LIST}`, "ok"); }
   openCard(`<div class="head"><span class="big">${pad(h.n)}</span><div class="head-txt"><span class="kicker">Hallazgo · Espacio ${pad(r.id)} · ${esc(r.name)}</span><span class="room-name">Fecha: ${esc(h.date)}</span></div></div>
     <h2>${esc(h.title)}</h2>

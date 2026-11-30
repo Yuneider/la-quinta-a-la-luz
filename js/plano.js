@@ -137,6 +137,16 @@ function drawMarks(){
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openHidden(r.hidden); } });
     g.addEventListener("focus", () => { light.x = x; light.y = y; requestFrame(); });
   });
+  // Marca extra: la espada de Bolívar. Solo existe con ESPADA_AT evidencias y no cuenta entre las 10.
+  const [ex,ey] = ESPADA.c;
+  const eg = el("g", {class:"mark espada", "data-h":"espada", transform:`translate(${ex},${ey}) scale(.42)`, role:"button", "aria-label":"Una marca con forma de espada"}, mg);
+  el("circle", {r:30, class:"halo", filter:"url(#glow)"}, eg);
+  el("circle", {r:31, class:"chalk"}, eg);
+  el("circle", {r:48, class:"hit"}, eg);
+  el("path", {class:"print", d:"M0 -30 L5 -21 V9 H-5 V-21 Z M-14 9 H14 M0 9 V28 M-4 28 H4", transform:"rotate(35)"}, eg);
+  eg.addEventListener("click", e => { e.stopPropagation(); if (eg.classList.contains("lit")) openEspada(); });
+  eg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); if (espadaVisible()) openEspada(); } });
+  eg.addEventListener("focus", () => { light.x = ex; light.y = ey; requestFrame(); });
   syncMarks();
 }
 
@@ -151,7 +161,7 @@ function syncRoomClasses(){
   });
 }
 function syncMarks(){
-  plan.querySelectorAll(".mark").forEach(g => { g.classList.toggle("found", S.found.includes(g.dataset.h)); g.setAttribute("tabindex", S.uv ? 0 : -1); });
+  plan.querySelectorAll(".mark").forEach(g => { g.classList.toggle("found", g.dataset.h === "espada" ? S.espada : S.found.includes(g.dataset.h)); g.setAttribute("tabindex", S.uv ? 0 : -1); });
   requestFrame();
 }
 function setActive(id){ document.querySelectorAll(".room,.chip").forEach(g => g.classList.toggle("active", +g.dataset.id === id)); }

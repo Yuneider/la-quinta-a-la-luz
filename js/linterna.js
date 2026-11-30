@@ -19,10 +19,12 @@ function paint(){
   [lmc, tint, ring].forEach(c => { if (c) { c.setAttribute("cx", light.x); c.setAttribute("cy", light.y); } });
   paintVeil();
   plan.querySelectorAll(".mark").forEach(g => {
-    const r = HIDDEN_ROOMS.find(x => x.hidden === g.dataset.h);
-    const d = Math.hypot(r.c[0] - light.x, r.c[1] - light.y);
+    const esp = g.dataset.h === "espada";
+    const c = esp ? ESPADA.c : HIDDEN_ROOMS.find(x => x.hidden === g.dataset.h).c;
+    const d = Math.hypot(c[0] - light.x, c[1] - light.y);
     let o = Math.max(0, Math.min(1, 1 - (d - R_LIGHT*.15) / (R_LIGHT*.45)));
-    if (S.found.includes(g.dataset.h)) o = Math.max(o, .75);
+    if (esp ? S.espada : S.found.includes(g.dataset.h)) o = Math.max(o, .75);
+    if (esp && !espadaVisible()) o = 0;
     g.style.opacity = S.uv ? o.toFixed(3) : 0;
     g.classList.toggle("lit", S.uv && o > .45);
   });
@@ -34,6 +36,7 @@ plan.addEventListener("pointerup", e => {
   if (!S.uv || e.pointerType !== "touch") return;
   let best = null, bd = R_LIGHT * .4;
   HIDDEN_ROOMS.forEach(r => { if (S.found.includes(r.hidden)) return; const d = Math.hypot(r.c[0] - light.x, r.c[1] - light.y); if (d < bd) { bd = d; best = r; } });
+  if (espadaVisible() && !S.espada) { const d = Math.hypot(ESPADA.c[0] - light.x, ESPADA.c[1] - light.y); if (d < bd) return openEspada(); }
   if (best) openHidden(best.hidden);
 });
 // La luz sigue al cursor por toda la pantalla, no solo sobre el plano.

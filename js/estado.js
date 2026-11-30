@@ -3,7 +3,7 @@
 /* ============ Estado ============ */
 /* El recorrido NO se guarda: cada vez que se recarga la página empieza de cero, en el Jardín.
    `imgs` son las fotos que el visitante ya vio. */
-const nuevoEstado = () => ({seen:[], visited:[], found:[], imgs:[], lanternRoom:null, lanternTaken:false, uv:false});
+const nuevoEstado = () => ({seen:[], visited:[], found:[], imgs:[], lanternRoom:null, lanternTaken:false, uv:false, espada:false});
 let S = nuevoEstado();
 /* Por qué un espacio no se puede abrir todavía: "start" (falta empezar por el Jardín),
    "inv" (en investigación: faltan evidencias UV por encontrar) o "" si está abierto. */

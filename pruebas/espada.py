@@ -33,16 +33,71 @@ def releer_carta(page):
     page.wait_for_selector("#carta", state="hidden", timeout=5000)
     assert page.evaluate("S.visited") == antes, "releer no debe cambiar S.visited"
 
+KEYS = "[...new Set(HIDDEN_ROOMS.map(r => r.hidden))]"
+
+def a_uv(page, n):
+    """Entra a la capa UV con n evidencias encontradas y el haz sobre la espada."""
+    boot(page); page.click("#cartaGo")
+    page.evaluate(f"""() => {{ S.visited.push(1); S.lanternTaken = true; setUV(true);
+      S.found = {KEYS}.slice(0, {n}); syncMarks(); updateHUD(); renderGuide();
+      light = {{x: ESPADA.c[0], y: ESPADA.c[1]}}; requestFrame(); }}""")
+    page.wait_for_timeout(150)
+
+def lit(page): return "lit" in page.get_attribute(".mark.espada", "class").split()
+
+def espada_oculta_antes_de_5(page):
+    a_uv(page, 4)
+    assert not lit(page), "la espada no debe brillar con 4"
+    assert "Algo más brilla" not in page.inner_text("#guide")
+
+def espada_aparece_con_5(page):
+    a_uv(page, 5)
+    assert "Algo más brilla en la casa" in page.inner_text("#guide")
+    assert lit(page), "la espada debe brillar con 5"
+    page.click(".mark.espada .hit", force=True)
+    page.wait_for_selector("#card:not([hidden]) #keepLooking", timeout=3000)
+    assert page.evaluate("ESPADA.titulo") in page.inner_text("#card")
+    page.click("#keepLooking"); page.wait_for_selector("#card", state="hidden")
+
+def espada_no_cuenta(page):
+    a_uv(page, 5)
+    page.evaluate("openEspada()")
+    assert page.inner_text("#cHidden") == "5/10"
+    assert page.evaluate("investigacionCerrada()") is False
+    page.evaluate(f"() => {{ S.found = {KEYS}; syncMarks(); updateHUD(); renderGuide(); }}")
+    assert page.inner_text("#cHidden") == "10/10"
+    assert "Cerrar el expediente" in page.inner_text("#guide")
+
+def clic_abre_la_del_centro(page):
+    a_uv(page, 5)
+    page.evaluate("plan.dispatchEvent(new PointerEvent('pointerup', {pointerType:'touch', bubbles:true}))")
+    page.wait_for_selector("#card:not([hidden]) #keepLooking", timeout=3000)
+    assert page.evaluate("S.espada") is True and page.evaluate("S.found.length") == 5
+
+def atajos(page):
+    boot(page); page.click("#cartaGo")
+    page.click(".proto summary"); page.click("#skipAll")
+    page.wait_for_timeout(200)
+    page.evaluate("() => { light = {x: ESPADA.c[0], y: ESPADA.c[1]}; requestFrame(); }")
+    page.wait_for_timeout(150)
+    assert lit(page)
+    page.click(".mark.espada .hit", force=True)
+    page.wait_for_selector("#card #keepLooking", timeout=3000)
+    page.click(".proto summary"); page.click("#resetBtn")
+    page.wait_for_timeout(300)
+    assert page.evaluate("S.espada") is False
+    assert not lit(page) and page.evaluate("getComputedStyle(document.querySelector('.mark.espada')).opacity") == "0"
+
 if __name__ == "__main__":
     fallos = 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for t in (carta_al_inicio, releer_carta):
+        for t in (carta_al_inicio, releer_carta, espada_oculta_antes_de_5, espada_aparece_con_5, espada_no_cuenta, clic_abre_la_del_centro, atajos):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)
             except Exception as e:
-                fallos += 1; print("FAIL", t.__name__, "-", str(e).splitlines()[0])
+                fallos += 1; print("FAIL", t.__name__, "-", (str(e).splitlines() or [repr(e)])[0])
             page.close()
         b.close()
     sys.exit(1 if fallos else 0)
