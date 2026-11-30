@@ -37,7 +37,7 @@ def escape_no_cierra_ficha(page):
 
 SALIR = "document.documentElement.dispatchEvent(new MouseEvent('mouseout',{clientY:-1,relatedTarget:null,bubbles:true}))"
 
-def salida_arriba_avisa_una_vez(page):
+def salida_arriba_avisa_con_pausa(page):
     boot(page); page.click("#cartaGo")
     page.mouse.move(700, 300); page.evaluate(SALIR)
     page.wait_for_selector("#toast:not([hidden])", timeout=2000)
@@ -50,7 +50,10 @@ def salida_arriba_avisa_una_vez(page):
     assert "on" in clases and "ciego" not in clases, "Ver la luz no lanzo el haz"
     page.evaluate(SALIR)
     page.wait_for_timeout(500)
-    assert not page.is_visible("#toast"), "el aviso de salida se repitio"
+    assert not page.is_visible("#toast"), "el aviso de salida se repitio sin pausa"
+    page.evaluate("proximaSalida = 0"); page.evaluate(SALIR)
+    page.wait_for_selector("#toast:not([hidden])", timeout=2000)
+    page.click("#toastGo")
     page.evaluate("document.getElementById('uvsweep').classList.remove('on')")
     page.evaluate("toast('x')")
     assert page.inner_text("#toastGo") == "Entendido"
@@ -87,7 +90,7 @@ if __name__ == "__main__":
     fallos = 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for t in (visible_con_foco, no_se_cierra_solo, boton_cierra, escape_no_cierra_ficha, salida_arriba_avisa_una_vez, seguir_ciego_cierra, escape_en_salida_sin_efecto, salida_con_carta_abierta_no_avisa):
+        for t in (visible_con_foco, no_se_cierra_solo, boton_cierra, escape_no_cierra_ficha, salida_arriba_avisa_con_pausa, seguir_ciego_cierra, escape_en_salida_sin_efecto, salida_con_carta_abierta_no_avisa):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)

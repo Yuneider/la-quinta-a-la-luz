@@ -23,12 +23,12 @@ function toast(msg, kind = "", boton = "Entendido", alt = "", fin = null){
   otro.onclick = () => { cerrar(); if (finToast) finToast(true); };
 }
 
-/* Intento de salida (escritorio): el puntero sale por arriba hacia las pestañas. Una vez por carga. */
-let salidaAvisada = false;
+/* Intento de salida (escritorio): el puntero sale por arriba hacia las pestañas. Repite, pero no antes de 15 s desde que se abrió el aviso anterior. */
+let proximaSalida = 0;
 document.documentElement.addEventListener("mouseout", e => {
-  if (salidaAvisada || e.relatedTarget || e.clientY > 0 || !matchMedia("(pointer:fine)").matches) return;
+  if (Date.now() < proximaSalida || e.relatedTarget || e.clientY > 0 || !matchMedia("(pointer:fine)").matches) return;
   if (!introDone || !$("carta").hidden || !$("envio").hidden || !$("toast").hidden) return;
-  salidaAvisada = true;
+  proximaSalida = Date.now() + 15000;
   toast("¿Ya te vas? Tus ojos nunca verán la luz de la verdad.", "uv", "Ver la luz", "Seguir ciego",
     ciego => ciego ? uvSweep("La verdad seguirá aquí cuando quieras verla.", true) : uvSweep());
 });
