@@ -634,7 +634,7 @@ const CONTENIDO = {
     },
     "uv": {
       "src": "optimizadas/general/sonido/InstrumentalUV.mp3",
-      "gan": 0.76
+      "gan": 0.8
     }
   }
 };
