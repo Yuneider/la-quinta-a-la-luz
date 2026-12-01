@@ -1,6 +1,6 @@
-/* Carta del MAMBO: sobre de época con lacre que se abre sobre fondo de nogal. */
+/* Carta del MAMBO: sobre con lacre que se abre sobre una hoja kraft rasgada, con fondo de bloques beige y gris. */
 .carta{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:auto;padding:24px;
-  background:radial-gradient(ellipse at 50% 40%,#4A2E19 0,#1c1006 80%);color:#2B190B}
+  background:linear-gradient(115deg,#b4b8b2 0 16%,transparent 16%),linear-gradient(205deg,#d9d3bb 0 38%,transparent 38%),linear-gradient(0deg,#bfb593 0 28%,transparent 28%),#cdc9b6;color:#2B190B}
 .carta-env,.carta-paper{grid-area:1/1}
 .carta-env{position:relative;width:min(420px,84vw);aspect-ratio:7/5;border:1.5px solid var(--line-lo);border-radius:4px;
   background:linear-gradient(160deg,#E8D7A8,#CDB57C);box-shadow:0 18px 50px rgba(0,0,0,.55);
@@ -13,14 +13,29 @@
 .carta.open .carta-flap{transform:rotateX(180deg)}
 .carta.open .carta-seal{opacity:0}
 .carta.open .carta-env{opacity:0;transform:translateY(40px);pointer-events:none}
-.carta-paper{width:min(640px,100%);max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;padding:clamp(22px,4vw,42px);
-  background:linear-gradient(#F4E8C8,#E9D8AA);border:1px solid var(--line-lo);border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);
-  font-family:var(--font-body);font-size:1.12rem;line-height:1.5;opacity:0;transform:translateY(24px);transition:opacity .7s .5s,transform .9s .5s;visibility:hidden}
+.carta-paper{width:min(760px,100%);filter:drop-shadow(0 14px 22px rgba(40,25,10,.45));opacity:0;transform:translateY(24px);transition:opacity .7s .5s,transform .9s .5s;visibility:hidden}
 .carta.open .carta-paper{opacity:1;transform:none;visibility:visible}
-.carta-paper h2{margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-style:italic;font-size:1.6rem;color:#4A2E19}
-.carta-paper p{margin:0 0 .8em}
-.carta-sig{font-style:italic;text-align:right;color:#4A2E19}
-.carta-paper .btn{margin-top:10px}
+.carta-hoja{position:relative;box-sizing:border-box;max-height:calc(100vh - 48px);overflow:auto;padding:clamp(34px,5vw,56px) clamp(22px,6vw,64px) clamp(28px,4vw,44px);
+  background:radial-gradient(ellipse at 50% 45%,#EBCF98,#D9AE6E);clip-path:polygon(0.0% 0.4%,3.8% 0.2%,7.7% 0.7%,11.5% 0.1%,15.4% 0.6%,19.2% 0.4%,23.1% 0.1%,26.9% 0.6%,30.8% 0.0%,34.6% 0.5%,38.5% 0.1%,42.3% 0.1%,46.2% 0.5%,50.0% 0.9%,53.8% 0.1%,57.7% 0.2%,61.5% 0.7%,65.4% 1.0%,69.2% 0.6%,73.1% 0.4%,76.9% 1.1%,80.8% 0.1%,84.6% 0.9%,88.5% 0.3%,92.3% 0.2%,96.2% 0.1%,100.0% 0.3%,99.1% 4.2%,99.8% 8.3%,99.4% 12.5%,99.3% 16.7%,99.6% 20.8%,99.4% 25.0%,99.9% 29.2%,99.9% 33.3%,99.8% 37.5%,99.3% 41.7%,99.5% 45.8%,99.7% 50.0%,99.4% 54.2%,99.5% 58.3%,99.7% 62.5%,99.1% 66.7%,99.2% 70.8%,99.7% 75.0%,99.4% 79.2%,99.4% 83.3%,99.0% 87.5%,99.2% 91.7%,99.7% 95.8%,98.9% 100.0%,96.2% 99.9%,92.3% 99.5%,88.5% 99.2%,84.6% 99.8%,80.8% 99.5%,76.9% 100.0%,73.1% 99.3%,69.2% 99.2%,65.4% 99.4%,61.5% 99.0%,57.7% 99.7%,53.8% 99.2%,50.0% 99.3%,46.2% 99.4%,42.3% 99.5%,38.5% 99.1%,34.6% 99.0%,30.8% 99.5%,26.9% 99.3%,23.1% 99.9%,19.2% 99.2%,15.4% 99.3%,11.5% 98.9%,7.7% 99.1%,3.8% 99.7%,0.0% 99.6%,0.7% 95.8%,0.0% 91.7%,0.5% 87.5%,0.2% 83.3%,0.1% 79.2%,0.1% 75.0%,0.8% 70.8%,0.1% 66.7%,0.3% 62.5%,0.4% 58.3%,1.0% 54.2%,0.1% 50.0%,0.5% 45.8%,0.6% 41.7%,1.0% 37.5%,0.9% 33.3%,1.0% 29.2%,0.3% 25.0%,0.5% 20.8%,0.4% 16.7%,1.0% 12.5%,1.1% 8.3%,0.2% 4.2%);
+  font-family:var(--font-body);font-style:italic;font-size:1.12rem;line-height:1.5}
+.carta-grietas{position:absolute;left:0;top:0;width:100%;height:40%;pointer-events:none}
+.cinta{position:absolute;width:clamp(70px,16vw,110px);height:clamp(24px,5vw,34px);background:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 4px,rgba(255,255,255,.3) 4px 8px);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.cinta-a{right:-20px;top:10px;rotate:42deg}
+.cinta-b{left:-30px;bottom:2px;rotate:-42deg}
+.carta-cab{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 18px;margin-bottom:26px}
+.carta-sellos{display:flex;align-items:center}
+.sello-red{width:84px;height:84px;margin-right:-14px;flex:none}
+.sello-mambo{display:grid;justify-items:center;padding:4px 10px;border:2px solid #B3262B;outline:2px solid #B3262B;outline-offset:-6px;color:#B3262B;font-style:normal;text-align:center;line-height:1}
+.sello-mambo b{font:800 1.7rem/1 var(--font-lab);letter-spacing:.02em;transform:scaleX(.85)}
+.sello-mambo small{margin-top:3px;font:700 .5rem/1.1 var(--font-lab);letter-spacing:.03em}
+.carta-paper h2{margin:0;font:800 1.15rem/1.2 var(--font-lab);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#A3191E}
+.carta-body{color:#2B190B}
+.carta-hoja p{margin:0 0 .8em}
+.carta-body p:last-child{color:#B3262B;text-align:center;margin-top:1.2em}
+.carta-sig{text-align:right;color:#4A2E19}
+.carta-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.carta-paper .btn.gold{background:none;border:2px solid #7d1519;color:#7d1519;font-style:normal;font-weight:700}
+.sello-conf{padding:3px 12px;border:2px solid #B3262B;color:#B3262B;font:800 1rem/1.2 var(--font-lab);font-style:normal;letter-spacing:.03em}
 @media (prefers-reduced-motion:reduce){.carta *{transition:none!important}}
 
 .espada-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -30,10 +45,11 @@
 .envio[hidden]{display:none}
 .envio-sobre{position:relative;display:grid;place-items:center;width:min(420px,84vw);transition:transform .9s cubic-bezier(.5,0,.9,.4),opacity .9s}
 .envio-carta,.envio .carta-env{grid-area:1/1}
-.envio-carta{width:min(360px,76vw);box-sizing:border-box;padding:28px;background:linear-gradient(#F4E8C8,#E9D8AA);border:1px solid var(--line-lo);
+.envio-carta{width:min(360px,76vw);box-sizing:border-box;padding:28px;background:radial-gradient(ellipse at 50% 45%,#EBCF98,#D9AE6E);border:1px solid var(--line-lo);
   border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:var(--font-body);font-size:1.1rem;font-style:italic;line-height:1.6;
   z-index:1;transition:transform 1s ease-in-out,opacity .5s .7s}
 .envio-carta p{margin:0}
+.envio-carta p+p{margin-top:.6em}
 .envio .carta-env{opacity:0;transition:opacity .5s}
 .envio .carta-flap{transform:rotateX(180deg);transition:transform .7s}
 .envio .carta-seal{opacity:0;scale:1.8;translate:-50% -260%;transition:opacity .2s,scale .3s .4s ease-in,translate .4s .4s ease-in}

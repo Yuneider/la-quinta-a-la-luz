@@ -1,15 +1,15 @@
 # Espada de Bolívar
 
-La espada que el MAMBO envía a La Quinta y que, desde aquí, sigue al siguiente museo de la cadena. Aparece en la capa UV, en la entrada de la casa. Los textos marcados `[PROVISIONAL]` son de relleno: se reemplazan por los definitivos.
+La espada que el MAMBO devuelve a La Quinta. Aparece en la capa UV, en la entrada de la casa, y al encontrarla se puede notificar a las autoridades. 
 
 ## texto/
 
-- `carta.txt` — carta del MAMBO (tres párrafos separados por una línea en blanco).
+- `carta.txt` — carta del MAMBO (párrafos separados por una línea en blanco; el último se muestra en rojo).
 - `remitente.txt` — firma de la carta.
 - `titulo.txt` — título de la ficha de la espada.
 - `descripcion.txt` — párrafo de la ficha.
-- `siguiente-museo.txt` — nombre del museo al que se envía la espada.
-- `enlace.txt` — enlace (URL) a la página del siguiente museo. Está vacío hasta tenerlo.
+- `siguiente-museo.txt` — destinatario de la notificación final (las autoridades).
+- `enlace.txt` — enlace (URL) al que se abre al notificar. Está vacío hasta tenerlo; sin enlace no aparece el botón.
 
 ## imagenes/
 

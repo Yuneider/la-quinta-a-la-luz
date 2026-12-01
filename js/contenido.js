@@ -610,11 +610,11 @@ const CONTENIDO = {
     ]
   },
   "espada": {
-    "carta": "[PROVISIONAL] Bogotá, noviembre de 2026.\n\nEstimados custodios de la Quinta de Bolívar: desde el Museo de Arte Moderno de Bogotá les escribimos con una encomienda que no admite demora. La espada del Libertador, que durante estas semanas estuvo bajo nuestro cuidado, debe seguir su camino por la cadena de museos que se han comprometido a custodiarla y a contar su historia.\n\nQuisimos que su siguiente parada fuera la casa donde Bolívar vivió en Bogotá. Ningún lugar conoce mejor sus pasos, sus visitas y también sus silencios. La espada viajó envuelta en lienzo y lacrada con nuestro sello, y fue entregada en la puerta de la Quinta al caer la tarde.\n\nDebemos advertirles algo: al llegar, la espada quedó escondida en la casa. A simple vista no se ve; solo la luz ultravioleta la delata, como delata todo lo que el museo no muestra. Recorran la casa, examinen las huellas y, cuando la encuentren, no la guarden: envíenla al siguiente museo con una carta como esta, para que la historia siga pasando de mano en mano.",
-    "remitente": "Director(a) del Museo de Arte Moderno de Bogotá · MAMBO (firma provisional)",
+    "carta": "Bogotá, noviembre de 2026.\n\nEstimados custodios de la Quinta de Bolívar: les escribimos desde el Museo de Arte Moderno de Bogotá. La espada del Libertador estuvo estas semanas bajo nuestro cuidado, pero nunca fue nuestra. Estamos en la casa de Simón Bolívar, y aquí es donde siempre debió estar: por eso hoy la devolvemos al lugar al que en realidad pertenece.\n\nConfiamos en que la reciban como merece una pieza de su importancia: a la vista, cuidada, con su historia contada a quien quiera escucharla. No es un objeto más; es la memoria de quien la empuñó y de lo que representa para el país.\n\nSabemos, sin embargo, cómo terminan a veces estas historias. Las piezas más valiosas no siempre llegan a las vitrinas: muchas acaban en algún rincón escondido del museo, lejos de la luz y de los ojos de quien las busca.\n\n¿Volvió por fin a casa? ¿O solo cambió de escondite?",
+    "remitente": "Dirección del Museo de Arte Moderno de Bogotá · MAMBO",
     "titulo": "La espada del Libertador",
-    "descripcion": "La espada que el MAMBO envió a la Quinta estuvo siempre en el camino de la entrada, a la vista de todos e invisible a la luz común. Es una espada de gala con empuñadura dorada, de las que se entregaban a Bolívar como homenaje tras sus campañas. Ahora te toca a ti decidir: enviarla al siguiente museo de la cadena o seguir investigando la casa. (Texto provisional.)",
-    "siguiente-museo": "Siguiente museo (simulación provisional)",
+    "descripcion": "La espada que el MAMBO devolvió a la Quinta nunca llegó a una vitrina: terminó escondida en el camino de la entrada, a la vista de todos e invisible a la luz común. Es una espada de gala con empuñadura dorada, de las que se entregaban a Bolívar como homenaje tras sus campañas. Y no eres el único que sabe que está aquí: el museo recibió una amenaza de robo de la pieza. Ahora te toca decidir: notificar a las autoridades o seguir investigando la casa.",
+    "siguiente-museo": "Autoridades de investigación",
     "enlace": "https://www.google.com/",
     "imgs": [
       {
@@ -622,7 +622,7 @@ const CONTENIDO = {
         "med": "optimizadas/general/espada/imagenes/01_espada-m.webp",
         "w": 1080,
         "h": 199,
-        "pie": "Espada del Libertador, enviada por el MAMBO a la Quinta de Bolívar: llegó envuelta en lienzo y lacrada con su sello, lista para seguir su camino al siguiente museo."
+        "pie": "Espada del Libertador, devuelta por el MAMBO a la Quinta de Bolívar: llegó envuelta en lienzo y lacrada con su sello."
       }
     ]
   },

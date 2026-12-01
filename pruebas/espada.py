@@ -15,6 +15,8 @@ def carta_al_inicio(page):
     page.wait_for_selector("#carta.open", timeout=5000)
     primero = page.evaluate("() => ESPADA.carta.split(String.fromCharCode(10))[0]")
     assert primero in page.inner_text("#carta"), "la carta no muestra ESPADA.carta"
+    txt = page.text_content("#carta")
+    assert "provisional" not in txt.lower() and "lugar al que en realidad pertenece" in txt
     assert page.is_hidden("#card"), "#card debe seguir oculto"
     page.wait_for_function("document.activeElement.id === 'cartaGo'", timeout=5000)
     page.click("#cartaGo")

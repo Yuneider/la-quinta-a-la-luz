@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/carrusel.css?v=e12f2788">
 <link rel="stylesheet" href="css/responsive.css?v=63f239da">
 <link rel="stylesheet" href="css/experiencia.css?v=f9ca6109">
-<link rel="stylesheet" href="css/espada.css?v=c8ecb996">
+<link rel="stylesheet" href="css/espada.css?v=8e260372">
 </head>
 <body>
 
@@ -115,23 +115,31 @@
 <!-- Carta del MAMBO: sobre lacrado que se abre tras la introducción y también al releerla desde la guía. -->
 <div class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="cartaTitle" hidden>
   <div class="carta-env" aria-hidden="true"><span class="carta-flap"></span><span class="carta-seal">MAMBO</span></div>
-  <div class="carta-paper">
-    <h2 id="cartaTitle">Una carta del MAMBO</h2>
+  <div class="carta-paper"><div class="carta-hoja">
+    <svg class="carta-grietas" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#5a3a18" stroke-opacity=".3"><path vector-effect="non-scaling-stroke" stroke-width="1" d="M22 0l1 8-2 7 1 9-1 8M46 0l2 6-1 8 2 8M62 0l-1 9 2 8-1 10M78 0l1 7-2 9 1 7M90 0l-1 8 2 9"/></g></svg>
+    <i class="cinta cinta-a" aria-hidden="true"></i><i class="cinta cinta-b" aria-hidden="true"></i>
+    <div class="carta-cab">
+      <div class="carta-sellos" aria-hidden="true">
+        <svg class="sello-red" viewBox="26 26 48 48"><polygon points="74.0,50.0 71.2,53.4 72.8,57.4 69.2,59.8 69.4,64.1 65.2,65.2 64.1,69.4 59.8,69.2 57.4,72.8 53.4,71.2 50.0,74.0 46.6,71.2 42.6,72.8 40.2,69.2 35.9,69.4 34.8,65.2 30.6,64.1 30.8,59.8 27.2,57.4 28.8,53.4 26.0,50.0 28.8,46.6 27.2,42.6 30.8,40.2 30.6,35.9 34.8,34.8 35.9,30.6 40.2,30.8 42.6,27.2 46.6,28.8 50.0,26.0 53.4,28.8 57.4,27.2 59.8,30.8 64.1,30.6 65.2,34.8 69.4,35.9 69.2,40.2 72.8,42.6 71.2,46.6" fill="#B3262B"/><circle cx="50" cy="50" r="17" fill="none" stroke="#7d1519" stroke-width="1.2"/><path d="M59 41L44 56M40 52l8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="41" cy="59" r="2" fill="#fff"/></svg>
+        <div class="sello-mambo"><b>MAMBO</b><small>MUSEO DE ARTE MODERNO DE BOGOTÁ</small></div>
+      </div>
+      <h2 id="cartaTitle">DE VUELTA A CASA</h2>
+    </div>
     <div class="carta-body" id="cartaBody"></div>
     <p class="carta-sig" id="cartaSig"></p>
-    <button class="btn gold" type="button" id="cartaGo">Entrar a la Quinta</button>
-  </div>
+    <div class="carta-pie"><button class="btn gold" type="button" id="cartaGo">Entrar a la Quinta</button><span class="sello-conf" aria-hidden="true">CONFIDENCIAL</span></div>
+  </div></div>
 </div>
 
 <div class="envio" id="envio" role="status" aria-live="polite" hidden>
   <div class="envio-sobre">
-    <div class="envio-carta"><p>De: La Quinta de Bolívar<br>Para: <span id="envioPara"></span></p></div>
+    <div class="envio-carta"><p>De: La Quinta de Bolívar<br>Para: <span id="envioPara"></span><br>Asunto: amenaza de robo</p><p>El museo fue amenazado con el robo de la espada del Libertador, recibida del MAMBO. Solicitamos su intervención.</p></div>
     <div class="carta-env"><span class="carta-flap"></span><span class="carta-seal">QUINTA</span></div>
   </div>
 </div>
 
 <!-- El orden importa: datos y estado primero, app de último. -->
-<script src="js/contenido.js?v=809cb919"></script>
+<script src="js/contenido.js?v=784332bf"></script>
 <script src="js/datos.js?v=5e3b9845"></script>
 <script src="js/estado.js?v=b2044b21"></script>
 <script src="js/plano.js?v=ebcb7365"></script>
@@ -141,7 +149,7 @@
 <script src="js/atajos.js?v=9e732734"></script>
 <script src="js/sonido.js?v=052a59fb"></script>
 <script src="js/experiencia.js?v=b2d26142"></script>
-<script src="js/espada.js?v=9947f05b"></script>
+<script src="js/espada.js?v=9732d2bb"></script>
 <script src="js/app.js?v=e65e9026"></script>
 </body>
 </html>
