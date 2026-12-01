@@ -59,7 +59,7 @@ function texto(carpeta, nombre, prefijo){
   const patron = new RegExp("^" + nombre + (prefijo ? ".*" : "") + "\\.(txt|md)$", "i");
   const hallados = listar(dir).filter(f => patron.test(f));
   if (hallados.length > 1) avisos.push(`${rel(dir)}: hay ${hallados.length} archivos «${nombre}»; se usa ${hallados[0]}`);
-  return hallados.length ? (nombre === "carta" ? leerParrafos : leer)(path.join(dir, hallados[0])) : "";
+  return hallados.length ? (nombre === "carta" || nombre === "notificacion" ? leerParrafos : leer)(path.join(dir, hallados[0])) : "";
 }
 
 /* «SALON_DE_LA_ESTUFA_1.jpg» -> «Salón de la estufa» (texto alternativo si no hay pie de foto). */
@@ -195,7 +195,7 @@ const datos = {
   espacios: await recoger(CONTENIDO, ["titulo", "ficha", "descripcion"]),
   uv: await recoger(path.join(CONTENIDO, "uv"), ["titulo", "fecha", "cita", "descripcion", "fuente"]),
   alrededores: await una(path.join(CONTENIDO, "alrededores"), ["titulo", "descripcion"]),
-  espada: await una(path.join(CONTENIDO, "general", "espada"), ["carta", "remitente", "titulo", "descripcion", "siguiente-museo", "enlace"]),
+  espada: await una(path.join(CONTENIDO, "general", "espada"), ["carta", "notificacion", "remitente", "titulo", "descripcion", "siguiente-museo", "enlace"]),
   musica: Object.fromEntries(Object.entries(MUSICA).map(([modo, f]) => [modo, pistaDe(musica(f))]).filter(([, p]) => p))
 };
 

@@ -105,15 +105,47 @@ def con_enlace(page, enlace, peticiones=None):
     page.evaluate("e => { ESPADA.enlace = e; openEspada(); }", enlace)
     page.wait_for_selector("#card:not([hidden]) #keepLooking", timeout=3000)
 
+def enviar(page):
+    """Notificar -> leer la carta -> Enviar a las autoridades."""
+    page.click("#sendSword")
+    page.wait_for_selector("#carta.open", timeout=3000)
+    page.click("#cartaGo")
+
 def sin_enlace_sin_boton(page):
     for e in ("", "javascript:alert(1)"):
         con_enlace(page, e)
         assert page.query_selector("#sendSword") is None, f"no debe haber boton con enlace {e!r}"
         assert page.query_selector("#keepLooking") is not None
 
-def envia_y_navega(page):
+def notificacion_se_lee_antes(page):
     con_enlace(page, DESTINO)
     page.click("#sendSword")
+    page.wait_for_selector("#carta.open", timeout=3000)
+    txt = page.inner_text("#carta")
+    assert "NOTIFICACIÓN DE AMENAZA" in txt and "Solicitamos su intervención" in txt and "Enviar a las autoridades" in txt
+    assert page.is_hidden("#envio"), "se lanzo el envio sin pulsar Enviar"
+    page.click("#cartaAlt")
+    page.wait_for_selector("#carta", state="hidden", timeout=2000)
+    page.wait_for_timeout(300)
+    assert page.is_hidden("#envio") and page.url.startswith("file:"), "Volver no debe enviar ni navegar"
+    page.click("#sendSword"); page.wait_for_selector("#carta.open", timeout=3000)
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#carta", state="hidden", timeout=2000)
+    assert page.is_hidden("#envio")
+    page.click("#sendSword"); page.wait_for_selector("#carta.open", timeout=3000)
+    page.click("#cartaGo")
+    page.wait_for_selector("#envio:not([hidden])", timeout=2000)
+
+def carta_sin_scroll_interno(page):
+    boot(page)
+    page.wait_for_selector("#carta.open", timeout=5000)
+    ok = page.evaluate("""() => { const h = document.querySelector('.carta-hoja'), c = document.getElementById('carta'), r = h.getBoundingClientRect();
+      return !/auto|scroll/.test(getComputedStyle(h).overflowY) && r.top >= 0 && r.bottom <= innerHeight && c.scrollHeight <= c.clientHeight }""")
+    assert ok, "la carta no se ve completa sin scroll a 1440x900"
+
+def envia_y_navega(page):
+    con_enlace(page, DESTINO)
+    enviar(page)
     page.wait_for_selector("#envio:not([hidden])", timeout=2000)
     assert page.evaluate("ESPADA['siguiente-museo']") in page.inner_text("#envio")
     page.wait_for_url(DESTINO, timeout=6000)
@@ -121,25 +153,27 @@ def envia_y_navega(page):
 def doble_clic_una_vez(page):
     peticiones = []
     con_enlace(page, DESTINO, peticiones)
-    page.evaluate("() => { const b = document.getElementById('sendSword'); b.click(); b.click(); }")
+    page.click("#sendSword"); page.wait_for_selector("#carta.open", timeout=3000)
+    page.evaluate("() => { const b = document.getElementById('cartaGo'); b.click(); b.click(); }")
     page.wait_for_url(DESTINO, timeout=6000)
     assert len(peticiones) == 1, f"{len(peticiones)} peticiones a example.org"
 
 def movimiento_reducido(page):
     page.emulate_media(reduced_motion="reduce")
     con_enlace(page, DESTINO)
-    page.click("#sendSword")
+    enviar(page)
     page.wait_for_url(DESTINO, timeout=2000)
 
 def volver_atras(page):
     """Chromium headless no restaura file:// desde bfcache: se simula pageshow con persisted=true en el estado atascado."""
     con_enlace(page, DESTINO)
-    page.click("#sendSword")
+    enviar(page)
     page.wait_for_selector("#envio.fly", timeout=4000)
     page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
     assert page.is_hidden("#envio") and page.get_attribute("#envio", "class") == "envio"
     page.evaluate("openEspada()")
-    page.click("#sendSword")
+    page.click("#sendSword")  # la navegacion en curso es inminente: sin esperar a la animacion de la carta
+    page.evaluate("document.getElementById('cartaGo').click()")
     page.wait_for_selector("#envio:not([hidden])", timeout=2000)
 
 def fases(page):
@@ -155,7 +189,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch()
         for t in (carta_al_inicio, releer_carta, espada_oculta_antes_de_5, espada_aparece_con_5, espada_no_cuenta, clic_abre_la_del_centro, atajos,
-                  sin_enlace_sin_boton, envia_y_navega, doble_clic_una_vez, movimiento_reducido, volver_atras):
+                  sin_enlace_sin_boton, notificacion_se_lee_antes, carta_sin_scroll_interno, envia_y_navega, doble_clic_una_vez, movimiento_reducido, volver_atras):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)

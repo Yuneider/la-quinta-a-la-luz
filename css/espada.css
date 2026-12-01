@@ -1,32 +1,32 @@
-/* Carta del MAMBO: sobre con lacre que se abre sobre una hoja kraft rasgada, con fondo de bloques beige y gris. */
-.carta{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:auto;padding:24px;
-  background:linear-gradient(115deg,#b4b8b2 0 16%,transparent 16%),linear-gradient(205deg,#d9d3bb 0 38%,transparent 38%),linear-gradient(0deg,#bfb593 0 28%,transparent 28%),#cdc9b6;color:#2B190B}
-.carta-env,.carta-paper{grid-area:1/1}
+/* Carta del MAMBO: sobre con lacre que se abre sobre una hoja kraft rasgada, sobre la vista principal difuminada. */
+.carta{position:fixed;inset:0;z-index:90;display:grid;overflow:auto;padding:24px;color:#2B190B;
+  background:rgba(38,28,16,.38);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.carta-env,.carta-paper{grid-area:1/1;margin:auto}  /* margin:auto centra sin cortar el borde superior si la carta es más alta que la pantalla */
 .carta-env{position:relative;width:min(420px,84vw);aspect-ratio:7/5;border:1.5px solid var(--line-lo);border-radius:4px;
   background:linear-gradient(160deg,#E8D7A8,#CDB57C);box-shadow:0 18px 50px rgba(0,0,0,.55);
   transition:opacity .6s .5s,transform .9s;}
 .carta-flap{position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(#DCC890,#C7AE74);
   clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
-.carta-seal{position:absolute;left:50%;top:56%;translate:-50% -50%;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#B8352B,#6E1410);color:#F3D9A0;font-family:var(--font-display);font-weight:800;font-size:13px;
-  letter-spacing:.06em;box-shadow:0 3px 8px rgba(0,0,0,.5);transition:opacity .4s}
+.carta-seal{position:absolute;left:50%;top:56%;translate:-50% -50%;width:90px;height:101px;filter:drop-shadow(0 3px 4px rgba(40,5,5,.5));transition:opacity .4s}
+.carta-seal svg{display:block;width:100%;height:100%}
 .carta.open .carta-flap{transform:rotateX(180deg)}
 .carta.open .carta-seal{opacity:0}
 .carta.open .carta-env{opacity:0;transform:translateY(40px);pointer-events:none}
 .carta-paper{width:min(760px,100%);filter:drop-shadow(0 14px 22px rgba(40,25,10,.45));opacity:0;transform:translateY(24px);transition:opacity .7s .5s,transform .9s .5s;visibility:hidden}
 .carta.open .carta-paper{opacity:1;transform:none;visibility:visible}
-.carta-hoja{position:relative;box-sizing:border-box;max-height:calc(100vh - 48px);overflow:auto;padding:clamp(34px,5vw,56px) clamp(22px,6vw,64px) clamp(28px,4vw,44px);
+.carta-hoja{position:relative;overflow:clip;box-sizing:border-box;padding:clamp(34px,5vw,56px) clamp(22px,6vw,64px) clamp(28px,4vw,44px);
   background:radial-gradient(ellipse at 50% 45%,#EBCF98,#D9AE6E);clip-path:polygon(0.0% 0.4%,3.8% 0.2%,7.7% 0.7%,11.5% 0.1%,15.4% 0.6%,19.2% 0.4%,23.1% 0.1%,26.9% 0.6%,30.8% 0.0%,34.6% 0.5%,38.5% 0.1%,42.3% 0.1%,46.2% 0.5%,50.0% 0.9%,53.8% 0.1%,57.7% 0.2%,61.5% 0.7%,65.4% 1.0%,69.2% 0.6%,73.1% 0.4%,76.9% 1.1%,80.8% 0.1%,84.6% 0.9%,88.5% 0.3%,92.3% 0.2%,96.2% 0.1%,100.0% 0.3%,99.1% 4.2%,99.8% 8.3%,99.4% 12.5%,99.3% 16.7%,99.6% 20.8%,99.4% 25.0%,99.9% 29.2%,99.9% 33.3%,99.8% 37.5%,99.3% 41.7%,99.5% 45.8%,99.7% 50.0%,99.4% 54.2%,99.5% 58.3%,99.7% 62.5%,99.1% 66.7%,99.2% 70.8%,99.7% 75.0%,99.4% 79.2%,99.4% 83.3%,99.0% 87.5%,99.2% 91.7%,99.7% 95.8%,98.9% 100.0%,96.2% 99.9%,92.3% 99.5%,88.5% 99.2%,84.6% 99.8%,80.8% 99.5%,76.9% 100.0%,73.1% 99.3%,69.2% 99.2%,65.4% 99.4%,61.5% 99.0%,57.7% 99.7%,53.8% 99.2%,50.0% 99.3%,46.2% 99.4%,42.3% 99.5%,38.5% 99.1%,34.6% 99.0%,30.8% 99.5%,26.9% 99.3%,23.1% 99.9%,19.2% 99.2%,15.4% 99.3%,11.5% 98.9%,7.7% 99.1%,3.8% 99.7%,0.0% 99.6%,0.7% 95.8%,0.0% 91.7%,0.5% 87.5%,0.2% 83.3%,0.1% 79.2%,0.1% 75.0%,0.8% 70.8%,0.1% 66.7%,0.3% 62.5%,0.4% 58.3%,1.0% 54.2%,0.1% 50.0%,0.5% 45.8%,0.6% 41.7%,1.0% 37.5%,0.9% 33.3%,1.0% 29.2%,0.3% 25.0%,0.5% 20.8%,0.4% 16.7%,1.0% 12.5%,1.1% 8.3%,0.2% 4.2%);
-  font-family:var(--font-body);font-style:italic;font-size:1.12rem;line-height:1.5}
+  font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-size:1.12rem;line-height:1.5}
 .carta-grietas{position:absolute;left:0;top:0;width:100%;height:40%;pointer-events:none}
 .cinta{position:absolute;width:clamp(70px,16vw,110px);height:clamp(24px,5vw,34px);background:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 4px,rgba(255,255,255,.3) 4px 8px);box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .cinta-a{right:-20px;top:10px;rotate:42deg}
 .cinta-b{left:-30px;bottom:2px;rotate:-42deg}
 .carta-cab{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 18px;margin-bottom:26px}
 .carta-sellos{display:flex;align-items:center}
-.sello-red{width:84px;height:84px;margin-right:-14px;flex:none}
-.sello-mambo{display:grid;justify-items:center;padding:4px 10px;border:2px solid #B3262B;outline:2px solid #B3262B;outline-offset:-6px;color:#B3262B;font-style:normal;text-align:center;line-height:1}
+.sello-red{width:84px;height:94px;margin-right:-14px;flex:none;filter:drop-shadow(0 3px 3px rgba(60,10,10,.45))}
+.sello-mambo{display:grid;justify-items:center;padding:9px 12px 6px;border:2px solid #B3262B;outline:2px solid #B3262B;outline-offset:-6px;color:#B3262B;font-style:normal;text-align:center;line-height:1}
 .sello-mambo b{font:800 1.7rem/1 var(--font-lab);letter-spacing:.02em;transform:scaleX(.85)}
+.sello-mambo b.largo{font-size:1.05rem;letter-spacing:.04em}
 .sello-mambo small{margin-top:3px;font:700 .5rem/1.1 var(--font-lab);letter-spacing:.03em}
 .carta-paper h2{margin:0;font:800 1.15rem/1.2 var(--font-lab);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#A3191E}
 .carta-body{color:#2B190B}
@@ -34,20 +34,28 @@
 .carta-body p:last-child{color:#B3262B;text-align:center;margin-top:1.2em}
 .carta-sig{text-align:right;color:#4A2E19}
 .carta-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
-.carta-paper .btn.gold{background:none;border:2px solid #7d1519;color:#7d1519;font-style:normal;font-weight:700}
+.carta-btns{display:flex;flex-wrap:wrap;gap:10px}
+.carta-paper .btn{min-height:52px;padding:10px 26px;font:700 1.15rem var(--font-lab);font-style:normal;text-align:center;border:2px solid #8F1B20;color:#8F1B20;background:none;cursor:pointer}
+.carta-paper .btn.gold{background:#B3262B;color:#fff;border-color:#B3262B;box-shadow:0 2px 0 #6A0F14}
+.carta-paper .btn.gold:hover{background:#8F1B20;border-color:#8F1B20;filter:none;color:#fff}
+.carta-paper .btn:not(.gold):hover{background:rgba(179,38,43,.12)}
+.carta-paper .btn:focus-visible{outline:3px solid #2B190B;outline-offset:3px}
+@media (max-width:520px){.carta{padding:12px}.carta-hoja{font-size:1rem;padding:30px 20px 24px}.carta-paper .btn{width:100%}.carta-btns{width:100%}.sello-red{width:70px;height:78px}}
 .sello-conf{padding:3px 12px;border:2px solid #B3262B;color:#B3262B;font:800 1rem/1.2 var(--font-lab);font-style:normal;letter-spacing:.03em}
 @media (prefers-reduced-motion:reduce){.carta *{transition:none!important}}
 
 .espada-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* Envío: carta doblada → sobre → lacre → vuelo. Fases por clase en #envio: fold, seal, fly (o fade con movimiento reducido). */
-.envio{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;background:#120a04;color:#2B190B}
+.envio{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;background:rgba(38,28,16,.38);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);color:#2B190B}
 .envio[hidden]{display:none}
-.envio-sobre{position:relative;display:grid;place-items:center;width:min(420px,84vw);transition:transform .9s cubic-bezier(.5,0,.9,.4),opacity .9s}
+.envio-sobre{position:relative;display:grid;place-items:center;width:min(420px,84vw);filter:drop-shadow(0 10px 16px rgba(40,25,10,.4));transition:transform .9s cubic-bezier(.5,0,.9,.4),opacity .9s}
 .envio-carta,.envio .carta-env{grid-area:1/1}
-.envio-carta{width:min(360px,76vw);box-sizing:border-box;padding:28px;background:radial-gradient(ellipse at 50% 45%,#EBCF98,#D9AE6E);border:1px solid var(--line-lo);
-  border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:var(--font-body);font-size:1.1rem;font-style:italic;line-height:1.6;
+.envio-carta{width:min(360px,76vw);box-sizing:border-box;padding:28px;background:radial-gradient(ellipse at 50% 45%,#EBCF98,#D9AE6E);clip-path:polygon(0 1%,8% 0,17% 1.5%,28% 0,40% 1%,52% 0,64% 1.5%,76% 0,88% 1%,100% 0,99% 12%,100% 30%,99% 50%,100% 70%,99% 88%,100% 100%,90% 99%,78% 100%,66% 98.5%,52% 100%,40% 99%,27% 100%,14% 98.5%,0 100%,1% 85%,0 65%,1% 45%,0 25%,1% 10%);position:relative;font-family:"EB Garamond",Garamond,Georgia,serif;font-size:1.05rem;font-style:italic;line-height:1.6;
   z-index:1;transition:transform 1s ease-in-out,opacity .5s .7s}
+.envio-carta h3{margin:0 0 10px;font:800 .95rem/1.2 var(--font-lab);font-style:normal;letter-spacing:.04em;color:#A3191E}
+.envio-carta .sello-conf{display:inline-block;margin-top:12px;font-size:.75rem}
+.envio-carta .cinta-a{width:70px;height:22px;right:-14px;top:6px}
 .envio-carta p{margin:0}
 .envio-carta p+p{margin-top:.6em}
 .envio .carta-env{opacity:0;transition:opacity .5s}

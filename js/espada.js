@@ -1,24 +1,34 @@
 /* Carta del MAMBO: sobre lacrado que se abre y deja leer la carta. Sale tras la introducción
    (con «Entrar a la Quinta») y se puede releer desde la guía (con «Volver a la casa»). */
-function showCarta(onClose){
-  const c = $("carta"), go = $("cartaGo"), previo = document.activeElement;
-  $("cartaBody").innerHTML = String(ESPADA.carta || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("");
-  $("cartaSig").textContent = ESPADA.remitente || "";
-  go.textContent = onClose ? "Entrar a la Quinta" : "Volver a la casa";
-  c.classList.remove("open"); c.hidden = false;
-  const abrir = () => { c.classList.add("open"); go.focus({preventScroll:true}); };
-  if (REDUCIR) abrir(); else { void c.offsetWidth; setTimeout(abrir, 700); }
+function showCarta(onClose, c = {}){
+  const el = $("carta"), go = $("cartaGo"), alt = $("cartaAlt"), previo = document.activeElement;
+  if (!el.hidden) return;
+  c = {titulo:"DE VUELTA A CASA", sello:"MAMBO", leyenda:"MUSEO DE ARTE MODERNO DE BOGOTÁ", cuerpo:ESPADA.carta, firma:ESPADA.remitente, ...c};
+  $("cartaTitle").textContent = c.titulo; $("cartaSelloS").textContent = c.leyenda;
+  $("cartaSelloB").textContent = c.sello; $("cartaSelloB").classList.toggle("largo", c.sello.length > 8);
+  $("cartaBody").innerHTML = String(c.cuerpo || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("");
+  $("cartaSig").textContent = c.firma || "";
+  go.textContent = c.go || (onClose ? "Entrar a la Quinta" : "Volver a la casa");
+  alt.textContent = c.alt || ""; alt.hidden = !c.alt;
+  el.classList.remove("open"); el.hidden = false;
+  const abrir = () => { el.classList.add("open"); go.focus({preventScroll:true}); };
+  if (REDUCIR) abrir(); else { void el.offsetWidth; setTimeout(abrir, 700); }
   const cerrar = () => {
-    c.hidden = true; document.removeEventListener("keydown", tecla, true);
+    el.hidden = true; document.removeEventListener("keydown", tecla, true);
     if (onClose) onClose(); else if (previo && previo.focus) previo.focus({preventScroll:true});
   };
   const tecla = e => {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); }
-    else if (e.key === "Tab") { e.preventDefault(); go.focus(); } // único control: el foco no sale del diálogo
+    else if (e.key === "Tab") { e.preventDefault(); (!alt.hidden && document.activeElement === go ? alt : go).focus(); } // el foco no sale del diálogo
   };
   document.addEventListener("keydown", tecla, true);
-  go.onclick = cerrar;
+  go.onclick = () => { cerrar(); if (c.ok) c.ok(); };
+  alt.onclick = cerrar;
 }
+
+/* Carta de notificación: se lee antes de enviarla; «Enviar» lanza la animación, «Volver» o Escape cierran sin enviar. */
+const notificar = () => showCarta(null, {titulo:"NOTIFICACIÓN DE AMENAZA", sello:"QUINTA DE BOLÍVAR", leyenda:"MUSEO CASA",
+  cuerpo:ESPADA.notificacion, firma:"Custodios de la Quinta de Bolívar", go:"Enviar a las autoridades", alt:"Volver", ok:enviarEspada});
 
 /* La espada de Bolívar: marca extra de la capa UV. No cuenta entre las 10 evidencias. */
 const espadaVisible = () => S.found.length >= ESPADA_AT;
@@ -31,7 +41,7 @@ function openEspada(){
     ${ESPADA.imgs.length ? gallery(ESPADA.imgs, "La espada de Bolívar") : ""}
     <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Notificar a las autoridades</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
   $("keepLooking").onclick = closeCard;
-  if ($("sendSword")) $("sendSword").onclick = enviarEspada;
+  if ($("sendSword")) $("sendSword").onclick = notificar;
 }
 
 /* La carta se dobla, entra al sobre, cae el lacre y el sobre sale volando; luego se abre el otro museo.
