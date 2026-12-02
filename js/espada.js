@@ -11,7 +11,7 @@ function showCarta(onClose, c = {}){
   go.textContent = c.go || (onClose ? "Entrar a la Quinta" : "Volver a la casa");
   alt.textContent = c.alt || ""; alt.hidden = !c.alt;
   el.classList.remove("open"); el.hidden = false;
-  const abrir = () => { el.classList.add("open"); go.focus({preventScroll:true}); };
+  const abrir = () => { el.classList.add("open"); go.focus({preventScroll:true}); el.scrollTop = 0; };
   if (REDUCIR) abrir(); else { void el.offsetWidth; setTimeout(abrir, 700); }
   const cerrar = () => {
     el.hidden = true; document.removeEventListener("keydown", tecla, true);

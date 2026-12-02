@@ -143,6 +143,15 @@ def carta_sin_scroll_interno(page):
       return !/auto|scroll/.test(getComputedStyle(h).overflowY) && r.top >= 0 && r.bottom <= innerHeight && c.scrollHeight <= c.clientHeight }""")
     assert ok, "la carta no se ve completa sin scroll a 1440x900"
 
+def carta_movil_abre_arriba(page):
+    page.set_viewport_size({"width": 375, "height": 667})
+    con_enlace(page, DESTINO)
+    page.click("#sendSword")
+    page.wait_for_selector("#carta.open", timeout=3000)
+    page.wait_for_timeout(1200)
+    top, y = page.evaluate("() => [document.getElementById('cartaTitle').getBoundingClientRect().top, document.getElementById('carta').scrollTop]")
+    assert y == 0 and 0 <= top < 667, f"la carta movil no abre arriba: scrollTop={y}, top del titulo={top}"
+
 def envia_y_navega(page):
     con_enlace(page, DESTINO)
     enviar(page)
@@ -189,7 +198,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch()
         for t in (carta_al_inicio, releer_carta, espada_oculta_antes_de_5, espada_aparece_con_5, espada_no_cuenta, clic_abre_la_del_centro, atajos,
-                  sin_enlace_sin_boton, notificacion_se_lee_antes, carta_sin_scroll_interno, envia_y_navega, doble_clic_una_vez, movimiento_reducido, volver_atras):
+                  sin_enlace_sin_boton, notificacion_se_lee_antes, carta_sin_scroll_interno, carta_movil_abre_arriba, envia_y_navega, doble_clic_una_vez, movimiento_reducido, volver_atras):
             page = b.new_page(viewport={"width": 1440, "height": 900})
             try:
                 t(page); print("PASS", t.__name__)
