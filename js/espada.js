@@ -26,9 +26,9 @@ function showCarta(onClose, c = {}){
   alt.onclick = cerrar;
 }
 
-/* Carta de notificación: se lee antes de enviarla; «Enviar» lanza la animación, «Volver» o Escape cierran sin enviar. */
-const notificar = () => showCarta(null, {titulo:"NOTIFICACIÓN DE AMENAZA", sello:"QUINTA DE BOLÍVAR", leyenda:"MUSEO CASA",
-  cuerpo:ESPADA.notificacion, firma:"Custodios de la Quinta de Bolívar", go:"Enviar a las autoridades", alt:"Volver", ok:enviarEspada});
+/* Carta de traslado: se lee antes de enviarla; «Trasladar» lanza la animación, «Volver» o Escape cierran sin enviar. */
+const notificar = () => showCarta(null, {titulo:"TRASLADO POR SEGURIDAD", sello:"QUINTA DE BOLÍVAR", leyenda:"MUSEO CASA",
+  cuerpo:ESPADA.notificacion, firma:"Custodios de la Quinta de Bolívar", go:"Trasladar al Museo del Roble", alt:"Volver", ok:enviarEspada});
 
 /* La espada de Bolívar: marca extra de la capa UV. No cuenta entre las 10 evidencias. */
 const espadaVisible = () => S.found.length >= ESPADA_AT;
@@ -39,7 +39,7 @@ function openEspada(){
     <h2>${esc(ESPADA.titulo || "")}</h2>
     <p>${esc(ESPADA.descripcion || "")}</p>
     ${ESPADA.imgs.length ? gallery(ESPADA.imgs, "La espada de Bolívar") : ""}
-    <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Notificar a las autoridades</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
+    <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Trasladar la espada</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
   $("keepLooking").onclick = closeCard;
   if ($("sendSword")) $("sendSword").onclick = notificar;
 }
