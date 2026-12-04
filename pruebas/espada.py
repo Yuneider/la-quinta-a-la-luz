@@ -106,7 +106,7 @@ def con_enlace(page, enlace, peticiones=None):
     page.wait_for_selector("#card:not([hidden]) #keepLooking", timeout=3000)
 
 def enviar(page):
-    """Trasladar -> leer la carta -> Trasladar al Museo del Roble."""
+    """Prestar -> leer la carta -> Prestar al Museo Nacional."""
     page.click("#sendSword")
     page.wait_for_selector("#carta.open", timeout=3000)
     page.click("#cartaGo")
@@ -122,7 +122,7 @@ def notificacion_se_lee_antes(page):
     page.click("#sendSword")
     page.wait_for_selector("#carta.open", timeout=3000)
     txt = page.inner_text("#carta")
-    assert "TRASLADO POR SEGURIDAD" in txt and "Museo del Roble" in txt and "Trasladar al Museo del Roble" in txt
+    assert "EL PRÉSTAMO NACIONAL" in txt and "Museo Nacional de Colombia" in txt and "Prestar al Museo Nacional" in txt
     assert page.is_hidden("#envio"), "se lanzo el envio sin pulsar Enviar"
     page.click("#cartaAlt")
     page.wait_for_selector("#carta", state="hidden", timeout=2000)

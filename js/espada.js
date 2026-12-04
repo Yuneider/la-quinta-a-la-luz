@@ -3,7 +3,7 @@
 function showCarta(onClose, c = {}){
   const el = $("carta"), go = $("cartaGo"), alt = $("cartaAlt"), previo = document.activeElement;
   if (!el.hidden) return;
-  c = {titulo:"DE VUELTA A CASA", sello:"MAMBO", leyenda:"MUSEO DE ARTE MODERNO DE BOGOTÁ", cuerpo:ESPADA.carta, firma:ESPADA.remitente, ...c};
+  c = {titulo:"EL RETORNO A LA MORADA", sello:"MAMBO", leyenda:"MUSEO DE ARTE MODERNO DE BOGOTÁ", cuerpo:ESPADA.carta, firma:ESPADA.remitente, ...c};
   $("cartaTitle").textContent = c.titulo; $("cartaSelloS").textContent = c.leyenda;
   $("cartaSelloB").textContent = c.sello; $("cartaSelloB").classList.toggle("largo", c.sello.length > 8);
   $("cartaBody").innerHTML = String(c.cuerpo || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("");
@@ -26,9 +26,9 @@ function showCarta(onClose, c = {}){
   alt.onclick = cerrar;
 }
 
-/* Carta de traslado: se lee antes de enviarla; «Trasladar» lanza la animación, «Volver» o Escape cierran sin enviar. */
-const notificar = () => showCarta(null, {titulo:"TRASLADO POR SEGURIDAD", sello:"QUINTA DE BOLÍVAR", leyenda:"MUSEO CASA",
-  cuerpo:ESPADA.notificacion, firma:"Custodios de la Quinta de Bolívar", go:"Trasladar al Museo del Roble", alt:"Volver", ok:enviarEspada});
+/* Carta del préstamo: se lee antes de enviarla; «Prestar» lanza la animación, «Volver» o Escape cierran sin enviar. */
+const notificar = () => showCarta(null, {titulo:"EL PRÉSTAMO NACIONAL", sello:"QUINTA DE BOLÍVAR", leyenda:"MUSEO CASA",
+  cuerpo:ESPADA.notificacion, firma:"Casa Museo Quinta de Bolívar", go:"Prestar al Museo Nacional", alt:"Volver", ok:enviarEspada});
 
 /* La espada de Bolívar: marca extra de la capa UV. No cuenta entre las 10 evidencias. */
 const espadaVisible = () => S.found.length >= ESPADA_AT;
@@ -39,7 +39,7 @@ function openEspada(){
     <h2>${esc(ESPADA.titulo || "")}</h2>
     <p>${esc(ESPADA.descripcion || "")}</p>
     ${ESPADA.imgs.length ? gallery(ESPADA.imgs, "La espada de Bolívar") : ""}
-    <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Trasladar la espada</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
+    <div class="espada-btns">${enlaceValido() ? `<button class="btn gold" type="button" id="sendSword">Prestar la espada</button>` : ""}<button class="btn" type="button" id="keepLooking">Seguir investigando</button></div>`, "secret", ESPADA.c);
   $("keepLooking").onclick = closeCard;
   if ($("sendSword")) $("sendSword").onclick = notificar;
 }
