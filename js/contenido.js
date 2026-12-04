@@ -616,7 +616,7 @@ const CONTENIDO = {
     "titulo": "La espada del Libertador",
     "descripcion": "La espada que el MAMBO devolvió a la Quinta nunca llegó a una vitrina: terminó escondida en el camino de la entrada, a la vista de todos e invisible a la luz común. Es una espada de gala con empuñadura dorada, de las que se entregaban a Bolívar como homenaje tras sus campañas. Ahora te toca decidir: cederla en préstamo al Museo Nacional de Colombia para su magna exposición o seguir investigando la casa.",
     "siguiente-museo": "Museo Nacional de Colombia",
-    "enlace": "https://www.google.com/",
+    "enlace": "https://museo-censurado.vercel.app/",
     "imgs": [
       {
         "src": "optimizadas/general/espada/imagenes/01_espada.webp",
